@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Dilruba · for Swarali</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Nastaliq+Urdu:wght@500;700&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --maroon-deep:#2a0610;
+  --maroon:#5b0e1f;
+  --wine:#7d1a2e;
+  --rose:#c98b8b;
+  --blush:#f2d9cf;
+  --ivory:#fbf3e8;
+  --gold:#d4ad62;
+  --gold-soft:#e9cf95;
+  --script:'Pinyon Script', cursive;
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --urdu:'Noto Nastaliq Urdu', serif;
+  --deco:'Cinzel Decorative', serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--serif);
+  color:var(--ivory);
+  background:var(--maroon-deep);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* atmosphere: layered dusk glow */
+.sky{
+  position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,139,139,.35), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 10% 100%, rgba(125,26,46,.7), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 90% 80%, rgba(212,173,98,.15), transparent 70%),
+    linear-gradient(180deg, #3d0816 0%, #2a0610 55%, #1c040b 100%);
+}
+#petals{position:fixed;inset:0;z-index:-1;pointer-events:none}
+
+/* ---------- veil (opening screen) ---------- */
+#veil{
+  position:fixed;inset:0;z-index:50;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;
+  background:radial-gradient(circle at 50% 45%, #5b0e1f 0%, #2a0610 70%);
+  transition:opacity 1.4s ease, visibility 1.4s;
+  text-align:center;padding:2rem;
+}
+#veil.gone{opacity:0;visibility:hidden}
+#veil .urdu{font-family:var(--urdu);font-size:clamp(2.4rem,9vw,4.6rem);color:var(--gold-soft);line-height:2;text-shadow:0 0 30px rgba(212,173,98,.35)}
+#veil p{font-style:italic;font-size:1.25rem;color:var(--blush);opacity:.85}
+#veil button{
+  margin-top:.6rem;font-family:var(--deco);letter-spacing:.18em;font-size:.85rem;
+  color:var(--maroon-deep);background:linear-gradient(135deg,var(--gold-soft),var(--gold));
+  border:none;padding:1rem 2.2rem;border-radius:999px;cursor:pointer;
+  box-shadow:0 0 0 1px rgba(255,255,255,.3) inset, 0 10px 40px rgba(212,173,98,.25);
+  animation:breathe 3s ease-in-out infinite;
+}
+@keyframes breathe{50%{transform:scale(1.05);box-shadow:0 0 0 1px rgba(255,255,255,.3) inset,0 10px 60px rgba(212,173,98,.45)}}
+
+/* ---------- ornaments ---------- */
+.divider{display:flex;align-items:center;justify-content:center;gap:1rem;color:var(--gold);margin:1.4rem auto}
+.divider::before,.divider::after{content:"";height:1px;width:min(120px,22vw);background:linear-gradient(90deg,transparent,var(--gold))}
+.divider::after{transform:scaleX(-1)}
+.divider span{font-size:1.2rem}
+
+/* ---------- hero ---------- */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:4rem 1.5rem;position:relative;
+}
+.arch{
+  position:relative;padding:4.5rem 2.5rem 3rem;max-width:620px;width:100%;
+  border:1.5px solid rgba(212,173,98,.55);
+  border-radius:300px 300px 18px 18px;
+  background:linear-gradient(180deg,rgba(125,26,46,.35),rgba(42,6,16,.2));
+  box-shadow:0 0 0 8px rgba(42,6,16,.4), 0 0 0 9px rgba(212,173,98,.25), 0 40px 80px rgba(0,0,0,.35);
+}
+.arch::before{content:"✦";position:absolute;top:-14px;left:50%;transform:translateX(-50%);color:var(--gold);background:var(--maroon-deep);padding:0 .6rem;font-size:1.3rem}
+.hero .kicker{font-family:var(--deco);letter-spacing:.35em;font-size:.78rem;color:var(--gold-soft);text-transform:uppercase}
+.hero h1{
+  font-family:var(--script);font-weight:400;
+  font-size:clamp(4.2rem,17vw,8.5rem);line-height:1.05;margin:.6rem 0 .2rem;
+  background:linear-gradient(180deg,#fff3dc 10%,var(--gold-soft) 55%,var(--gold) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 22px rgba(212,173,98,.3));
+}
+.hero .urdu-sub{font-family:var(--urdu);font-size:clamp(1.4rem,5vw,2rem);color:var(--rose);line-height:2.2}
+.hero .tag{font-style:italic;font-size:clamp(1.15rem,3.6vw,1.45rem);color:var(--blush);max-width:440px;margin:0 auto;line-height:1.6}
+.scroll-cue{margin-top:3rem;font-family:var(--deco);font-size:.7rem;letter-spacing:.3em;color:var(--gold);opacity:.8;animation:float 2.6s ease-in-out infinite;text-decoration:none}
+@keyframes float{50%{transform:translateY(8px)}}
+
+/* ---------- sections ---------- */
+section{padding:5rem 1.25rem;position:relative}
+.wrap{max-width:1180px;margin:0 auto}
+.heading{text-align:center;margin-bottom:2.5rem}
+.heading .eyebrow{font-family:var(--deco);letter-spacing:.3em;font-size:.72rem;color:var(--gold);text-transform:uppercase}
+.heading h2{font-family:var(--script);font-weight:400;font-size:clamp(3rem,10vw,5rem);color:var(--gold-soft);line-height:1.15;margin-top:.3rem}
+.heading .meaning{font-style:italic;color:var(--rose);font-size:1.1rem}
+
+/* letter */
+.letter{
+  max-width:720px;margin:0 auto;padding:clamp(2rem,6vw,3.5rem);
+  background:linear-gradient(170deg,#fbf3e8 0%,#f4e3d3 100%);
+  color:#3a0b16;border-radius:6px;position:relative;
+  box-shadow:0 30px 70px rgba(0,0,0,.4), 0 0 0 1px rgba(212,173,98,.5) inset, 0 0 0 10px #f4e3d3 inset, 0 0 0 11px rgba(125,26,46,.25) inset;
+  transform:rotate(-.6deg);
+}
+.letter .seal{
+  position:absolute;right:clamp(1rem,4vw,2rem);top:-26px;width:62px;height:62px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#a8293f,#5b0e1f 70%);
+  display:grid;place-items:center;color:var(--gold-soft);font-family:var(--script);font-size:1.9rem;
+  box-shadow:0 6px 16px rgba(0,0,0,.35), inset 0 0 0 3px rgba(0,0,0,.12);
+}
+.letter .salutation{font-family:var(--script);font-size:clamp(2.2rem,7vw,2.8rem);color:var(--wine);margin-bottom:1rem}
+.letter p{font-size:clamp(1.12rem,3.2vw,1.28rem);line-height:1.85;margin-bottom:1.15rem}
+.letter em{color:var(--wine)}
+.letter .urdu-line{font-family:var(--urdu);font-size:1.3rem;color:var(--wine);text-align:center;line-height:2.4;margin:1.4rem 0}
+.letter .sign{font-family:var(--script);font-size:2.2rem;color:var(--wine);text-align:right;margin-top:1.4rem}
+
+/* chapter nav */
+.chapters-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:0 auto 3rem;max-width:900px}
+.chapters-nav a{
+  font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--blush);text-decoration:none;
+  padding:.45rem 1.1rem;border:1px solid rgba(212,173,98,.35);border-radius:999px;transition:.3s;
+  background:rgba(91,14,31,.35);
+}
+.chapters-nav a:hover{background:var(--gold);color:var(--maroon-deep);border-color:var(--gold)}
+
+/* chapter */
+.chapter{margin-bottom:5rem}
+.chapter-head{text-align:center;margin-bottom:2rem}
+.chapter-head .num{font-family:var(--deco);color:var(--gold);letter-spacing:.3em;font-size:.75rem}
+.chapter-head h3{font-family:var(--script);font-weight:400;font-size:clamp(2.6rem,8vw,3.8rem);color:var(--gold-soft);line-height:1.2}
+.chapter-head .urdu{font-family:var(--urdu);color:var(--rose);font-size:1.3rem;line-height:2.2}
+.chapter-head p{font-style:italic;color:var(--blush);max-width:560px;margin:.4rem auto 0;font-size:1.15rem;line-height:1.6;opacity:.9}
+
+/* gallery: masonry */
+.grid{column-count:4;column-gap:14px}
+@media(max-width:1000px){.grid{column-count:3}}
+@media(max-width:680px){.grid{column-count:2;column-gap:10px}}
+.ph{
+  break-inside:avoid;margin-bottom:14px;position:relative;cursor:zoom-in;
+  border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#4a0c1a,#2f0711);
+  box-shadow:0 10px 26px rgba(0,0,0,.35);
+  opacity:0;transform:translateY(24px);transition:opacity .9s ease, transform .9s ease;
+}
+@media(max-width:680px){.ph{margin-bottom:10px}}
+.ph.show{opacity:1;transform:none}
+.ph img{display:block;width:100%;height:auto;transition:transform 1.2s ease, filter .6s;filter:saturate(.95)}
+.ph::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(212,173,98,.25);pointer-events:none;transition:.4s}
+.ph:hover img{transform:scale(1.05);filter:saturate(1.1)}
+.ph:hover::after{box-shadow:inset 0 0 0 2px rgba(212,173,98,.7)}
+.ph .heart{position:absolute;right:10px;bottom:8px;color:#fff;opacity:0;transition:.4s;font-size:1.1rem;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.ph:hover .heart{opacity:.9}
+
+/* interlude quotes */
+.interlude{text-align:center;max-width:640px;margin:0 auto 5rem;padding:0 1rem}
+.interlude .q{font-family:var(--script);font-size:clamp(2rem,6.5vw,3rem);color:var(--gold-soft);line-height:1.35}
+.interlude .t{font-style:italic;color:var(--rose);margin-top:.6rem;font-size:1.1rem}
+
+/* closing */
+.closing{text-align:center;padding:6rem 1.5rem 7rem}
+.closing .big{font-family:var(--script);font-size:clamp(3rem,11vw,6rem);line-height:1.1;
+  background:linear-gradient(180deg,#fff3dc,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.closing p{font-size:clamp(1.15rem,3.4vw,1.35rem);line-height:1.85;max-width:620px;margin:1.2rem auto 0;color:var(--blush)}
+.closing .urdu{font-family:var(--urdu);font-size:clamp(1.6rem,6vw,2.4rem);color:var(--gold-soft);line-height:2.3;margin-top:2rem}
+.closing .forever{font-family:var(--deco);letter-spacing:.3em;font-size:.75rem;color:var(--gold);margin-top:2rem}
+.heartbeat{display:inline-block;font-size:2rem;color:#d4405e;margin-top:1.5rem;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+footer{text-align:center;padding:2rem 1rem 3rem;font-style:italic;color:rgba(242,217,207,.5);font-size:.95rem}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:60;background:rgba(20,3,8,.94);display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+#lb.on{display:flex}
+#lb img{max-width:92vw;max-height:84vh;border-radius:8px;box-shadow:0 0 0 1px rgba(212,173,98,.5),0 30px 80px rgba(0,0,0,.6);object-fit:contain}
+#lb .cap{position:absolute;bottom:3vh;left:0;right:0;text-align:center;font-family:var(--script);font-size:1.8rem;color:var(--gold-soft)}
+#lb button{position:absolute;background:rgba(91,14,31,.6);border:1px solid rgba(212,173,98,.45);color:var(--gold-soft);
+  width:48px;height:48px;border-radius:50%;font-size:1.4rem;cursor:pointer;display:grid;place-items:center;transition:.25s}
+#lb button:hover{background:var(--gold);color:var(--maroon-deep)}
+#lb .x{top:18px;right:18px}
+#lb .prev{left:18px;top:50%;transform:translateY(-50%)}
+#lb .next{right:18px;top:50%;transform:translateY(-50%)}
+@media(max-width:680px){#lb .prev,#lb .next{top:auto;bottom:14px;transform:none}#lb .cap{bottom:76px;font-size:1.5rem}}
+.reveal{opacity:0;transform:translateY(30px);transition:1.1s ease}
+.reveal.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<canvas id="petals"></canvas>
+
+<div id="veil">
+  <div class="urdu">دلربا</div>
+  <p>a few hundred moments, kept for you</p>
+  <button id="open">OPEN, SWARALI</button>
+</div>
+
+<header class="hero">
+  <div class="arch reveal">
+    <div class="kicker">Dilruba · Dilnasheen</div>
+    <h1>Swarali</h1>
+    <div class="urdu-sub">میری دلنشیں</div>
+    <div class="divider"><span>❦</span></div>
+    <p class="tag">the one who stole my heart, and quietly made a home in it</p>
+  </div>
+  <a href="#letter" class="scroll-cue">SCROLL ✦ SLOWLY</a>
+</header>
+
+<section id="letter">
+  <div class="heading reveal">
+    <div class="eyebrow">A letter</div>
+    <h2>Before the photographs</h2>
+  </div>
+  <article class="letter reveal">
+    <div class="seal">S</div>
+    <div class="salutation">Dear Swarali,</div>
+    <p>There's an old Urdu word, <em>dilruba</em>, for the one who steals your heart, and another, <em>dilnasheen</em>, for the one who settles into it and never leaves. I didn't understand either of them properly until you.</p>
+    <p>I'll say it plainly, once, because you deserve to hear it in full: I loved you. Not a little, not in passing. I loved you in the ordinary moments most of all: the way you laughed before the joke was even finished, the walks that ran longer than they needed to, the photos where you pretended to be annoyed and then smiled anyway.</p>
+    <p>Life wrote our story a little differently than my heart did. You were already someone else's, and I understood. Some people come into your life to stay, and some come to teach you what it feels like to love someone without asking for anything back. You taught me that, and I'm grateful.</p>
+    <div class="urdu-line">تم سے روشن ہر لمحہ</div>
+    <p>So this is my last token of love. Every picture in here is a day I'm glad I lived. Scroll through them slowly, smile at the silly ones, and remember that somewhere, someone thinks the world is a little brighter because you're in it.</p>
+    <p>Be happy, <em>dilruba</em>. Truly, deeply happy. That's all I've ever wanted for you.</p>
+    <div class="sign">— Srinjoy</div>
+  </article>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="heading reveal">
+      <div class="eyebrow">Our gallery</div>
+      <h2>Gulzar</h2>
+      <div class="meaning">a garden — everything that bloomed while you were around</div>
+    </div>
+    <nav class="chapters-nav reveal" id="nav"></nav>
+    <div id="chapters"></div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="big reveal">Khuda Hafiz, Dilruba</div>
+  <div class="divider"><span>❦</span></div>
+  <p class="reveal">I don't need this to end differently. I just needed you to know that you were loved — completely, honestly, and with nothing asked in return. Wherever life takes you, may it be gentle, and may it always be full of the light you gave so freely to everyone around you.</p>
+  <p class="reveal">If you ever look back at these, I hope you smile.</p>
+  <div class="urdu reveal">ہمیشہ خوش رہنا</div>
+  <div class="reveal"><span class="heartbeat">♥</span></div>
+  <div class="forever reveal">ALWAYS · IN SOME QUIET CORNER OF MY HEART</div>
+</section>
+
+<footer>made with all my heart, for Swarali</footer>
+
+<div id="lb">
+  <button class="x" aria-label="Close">✕</button>
+  <button class="prev" aria-label="Previous">‹</button>
+  <img alt="">
+  <button class="next" aria-label="Next">›</button>
+  <div class="cap"></div>
+</div>
+
+<script src="photos.js"></script>
+<script>
+// ---------- chapters ----------
+const BASE = 'https://lh3.googleusercontent.com/pw/';
+const photos = window.PHOTOS.map(s => { const [id,w,h] = s.split(' '); return {id, w:+w, h:+h}; });
+
+const CHAPTERS = [
+  {name:'Pehli Mulaqat', urdu:'پہلی ملاقات', line:'Where it began. I didn\'t know yet how much these days would come to mean.'},
+  {name:'Rang', urdu:'رنگ', line:'Purple lights, silly poses, and you making every frame look like a festival.'},
+  {name:'Shabnam', urdu:'شبنم', line:'Soft mornings and quiet evenings, light as dew on a petal.'},
+  {name:'Safar', urdu:'سفر', line:'All the roads we took, and every one felt shorter with you beside me.'},
+  {name:'Chandni', urdu:'چاندنی', line:'Moonlit laughs and late conversations I still replay in my head.'},
+  {name:'Gulzar', urdu:'گلزار', line:'The garden in full bloom: a whole collection of happiness.'},
+  {name:'Yaadein', urdu:'یادیں', line:'The last pages, but never the last of you in my memory.'}
+];
+const INTERLUDES = [
+  {q:'Har tasveer mein tum', t:'in every picture, it was always you'},
+  {q:'Tumse roshan har lamha', t:'every moment, lit up by you'},
+  {q:'Dil ne tumhe chuna', t:'my heart chose you, and it never asked me first'}
+];
+const per = Math.ceil(photos.length / CHAPTERS.length);
+const nav = document.getElementById('nav');
+const holder = document.getElementById('chapters');
+let flat = [];
+
+CHAPTERS.forEach((c, ci) => {
+  const slice = photos.slice(ci*per, (ci+1)*per);
+  if(!slice.length) return;
+  const id = 'ch'+(ci+1);
+  nav.insertAdjacentHTML('beforeend', `<a href="#${id}">${c.name}</a>`);
+  const sec = document.createElement('div');
+  sec.className = 'chapter'; sec.id = id;
+  sec.innerHTML = `<div class="chapter-head reveal">
+      <div class="num">CHAPTER ${['I','II','III','IV','V','VI','VII'][ci]}</div>
+      <h3>${c.name}</h3><div class="urdu">${c.urdu}</div><p>${c.line}</p></div>
+    <div class="grid"></div>`;
+  const grid = sec.querySelector('.grid');
+  slice.forEach(p => {
+    const idx = flat.length; flat.push({...p, chapter:c.name});
+    const fig = document.createElement('figure');
+    fig.className = 'ph';
+    fig.style.aspectRatio = `${p.w} / ${p.h}`;
+    fig.innerHTML = `<img loading="lazy" referrerpolicy="no-referrer" alt="Swarali, ${c.name}" src="${BASE}${p.id}=w700"><span class="heart">♥</span>`;
+    fig.addEventListener('click', () => openLB(idx));
+    grid.appendChild(fig);
+  });
+  holder.appendChild(sec);
+  if (ci % 2 === 1 && INTERLUDES[(ci-1)/2]) {
+    const it = INTERLUDES[(ci-1)/2];
+    holder.insertAdjacentHTML('beforeend', `<div class="interlude reveal"><div class="q">${it.q}</div><div class="t">${it.t}</div></div>`);
+  }
+});
+
+// ---------- reveal on scroll ----------
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} }), {rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal, .ph').forEach(el => io.observe(el));
+
+// ---------- lightbox ----------
+const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), cap = lb.querySelector('.cap');
+let cur = 0;
+function show(i){
+  cur = (i + flat.length) % flat.length;
+  const p = flat[cur];
+  lbImg.src = `${BASE}${p.id}=w700`;
+  const hi = new Image(); hi.referrerPolicy = 'no-referrer';
+  hi.onload = () => { if(flat[cur] === p) lbImg.src = hi.src; };
+  hi.src = `${BASE}${p.id}=w2000`;
+  cap.textContent = p.chapter;
+}
+function openLB(i){ show(i); lb.classList.add('on'); document.body.style.overflow='hidden'; }
+function closeLB(){ lb.classList.remove('on'); document.body.style.overflow=''; }
+lbImg.referrerPolicy = 'no-referrer';
+lb.querySelector('.x').onclick = closeLB;
+lb.querySelector('.prev').onclick = e => { e.stopPropagation(); show(cur-1); };
+lb.querySelector('.next').onclick = e => { e.stopPropagation(); show(cur+1); };
+lb.addEventListener('click', e => { if(e.target === lb) closeLB(); });
+document.addEventListener('keydown', e => {
+  if(!lb.classList.contains('on')) return;
+  if(e.key==='Escape') closeLB(); if(e.key==='ArrowLeft') show(cur-1); if(e.key==='ArrowRight') show(cur+1);
+});
+let tx = null;
+lb.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive:true});
+lb.addEventListener('touchend', e => { if(tx===null) return; const d = e.changedTouches[0].clientX - tx; if(Math.abs(d)>50) show(cur + (d<0?1:-1)); tx=null; });
+
+// ---------- veil ----------
+document.getElementById('open').onclick = () => document.getElementById('veil').classList.add('gone');
+
+// ---------- falling petals & gold dust ----------
+const cv = document.getElementById('petals'), cx = cv.getContext('2d');
+let W, H, items = [];
+function size(){ const d = devicePixelRatio||1; W = innerWidth; H = innerHeight; cv.width = W*d; cv.height = H*d; cx.setTransform(d,0,0,d,0,0); }
+size(); addEventListener('resize', size);
+const N = innerWidth < 700 ? 22 : 38;
+for(let i=0;i<N;i++) items.push(spawn(true));
+function spawn(init){
+  const petal = Math.random() < .55;
+  return { x:Math.random()*W, y:init?Math.random()*H:-20, r: petal? 6+Math.random()*7 : 1+Math.random()*1.8,
+    vy: petal? .35+Math.random()*.6 : .15+Math.random()*.3, vx:(Math.random()-.5)*.4,
+    a:Math.random()*Math.PI*2, va:(Math.random()-.5)*.02, petal,
+    hue: petal ? (Math.random()<.5 ? '201,74,96' : '170,40,64') : '233,207,149', o:.35+Math.random()*.45 };
+}
+function draw(){
+  cx.clearRect(0,0,W,H);
+  for(const p of items){
+    p.y += p.vy; p.x += p.vx + Math.sin(p.a)*.3; p.a += p.va;
+    if(p.y > H+20) Object.assign(p, spawn(false));
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.a);
+    cx.fillStyle = `rgba(${p.hue},${p.o})`;
+    if(p.petal){ cx.beginPath(); cx.ellipse(0,0,p.r,p.r*.55,0,0,Math.PI*2); cx.fill(); }
+    else { cx.shadowColor='rgba(233,207,149,.9)'; cx.shadowBlur=8; cx.beginPath(); cx.arc(0,0,p.r,0,Math.PI*2); cx.fill(); }
+    cx.restore();
+  }
+  requestAnimationFrame(draw);
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches) draw();
+</script>
+</body>
+</html>
