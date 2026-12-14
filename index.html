@@ -4,379 +4,521 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>For Swarali ♥</title>
+<title>Swarali · a raag for you</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Tiro+Devanagari+Hindi:ital@0;1&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --maroon-deep:#2a0610;
-  --maroon:#5b0e1f;
-  --wine:#7d1a2e;
-  --rose:#a9c4e4;
-  --blush:#dbe7f5;
-  --ivory:#fbf3e8;
-  --gold:#7fa6d6;
-  --gold-soft:#c3d8f0;
+  --night:#0f0a24;
+  --indigo:#1d1446;
+  --raag:#2c1d63;
+  --saffron:#f39a2b;
+  --marigold:#ffc95a;
+  --peacock:#1fa3a0;
+  --lotus:#ee7a98;
+  --ivory:#fff6e6;
+  --mist:#e8ddff;
   --script:'Pinyon Script', cursive;
   --serif:'Cormorant Garamond', Georgia, serif;
-  --urdu:'Noto Nastaliq Urdu', serif;
+  --deva:'Tiro Devanagari Hindi', serif;
   --deco:'Cinzel Decorative', serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  font-family:var(--serif);
-  color:var(--ivory);
-  background:var(--maroon-deep);
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-}
-/* atmosphere: layered dusk glow */
-.sky{
-  position:fixed;inset:0;z-index:-2;
+body{font-family:var(--serif);color:var(--ivory);background:var(--night);overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* raag-night sky */
+.sky{position:fixed;inset:0;z-index:-3;
   background:
-    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(127,166,214,.55), transparent 65%),
-    radial-gradient(ellipse 60% 45% at 85% 30%, rgba(74,111,165,.35), transparent 70%),
-    radial-gradient(ellipse 70% 50% at 10% 100%, rgba(125,26,46,.75), transparent 70%),
-    linear-gradient(180deg, #2b3f66 0%, #4a1630 38%, #3d0816 65%, #22050d 100%);
-}
-#petals{position:fixed;inset:0;z-index:-1;pointer-events:none}
+    radial-gradient(ellipse 90% 55% at 50% -5%, rgba(243,154,43,.32), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 100% 40%, rgba(31,163,160,.22), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 85%, rgba(238,122,152,.2), transparent 70%),
+    linear-gradient(180deg,#2c1d63 0%,#1d1446 40%,#140d33 70%,#0f0a24 100%);}
+.mandala{position:fixed;left:50%;top:50%;width:140vmax;height:140vmax;transform:translate(-50%,-50%);z-index:-2;opacity:.07;pointer-events:none;animation:spin 240s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#notesbg{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#taps{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.burst{position:absolute;font-size:22px;line-height:1;will-change:transform,opacity;animation:fly 1.3s cubic-bezier(.2,.7,.3,1) forwards;text-shadow:0 0 12px rgba(255,201,90,.7)}
+@keyframes fly{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(1.15);opacity:0}}
+.ring{position:absolute;width:14px;height:14px;border-radius:50%;border:2px solid var(--marigold);transform:translate(-50%,-50%);animation:ring .9s ease-out forwards}
+@keyframes ring{to{width:120px;height:120px;opacity:0;border-width:1px}}
+.swara{position:absolute;font-family:var(--deva);font-size:26px;color:var(--marigold);transform:translate(-50%,-50%);animation:rise 1.4s ease-out forwards;text-shadow:0 0 16px rgba(243,154,43,.8)}
+@keyframes rise{to{transform:translate(-50%,-150%);opacity:0}}
 
-/* ---------- veil (opening screen) ---------- */
-#veil{
-  position:fixed;inset:0;z-index:50;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;
-  background:radial-gradient(circle at 50% 30%, #3e5d8f 0%, #5b0e1f 55%, #2a0610 90%);
-  transition:opacity 1.4s ease, visibility 1.4s;
-  text-align:center;padding:2rem;
-}
+#veil{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;text-align:center;padding:2rem;
+  background:radial-gradient(circle at 50% 40%,#3a2580 0%,#1d1446 50%,#0f0a24 100%);transition:opacity 1.4s ease,visibility 1.4s}
 #veil.gone{opacity:0;visibility:hidden}
-#veil .urdu{font-family:var(--script);font-size:clamp(3.4rem,13vw,6rem);color:var(--gold-soft);line-height:1.2;text-shadow:0 0 30px rgba(127,166,214,.35)}
-#veil p{font-style:italic;font-size:1.25rem;color:var(--blush);opacity:.85}
-#veil button{
-  margin-top:.6rem;font-family:var(--deco);letter-spacing:.18em;font-size:.85rem;
-  color:var(--maroon-deep);background:linear-gradient(135deg,var(--gold-soft),var(--gold));
-  border:none;padding:1rem 2.2rem;border-radius:999px;cursor:pointer;
-  box-shadow:0 0 0 1px rgba(255,255,255,.3) inset, 0 10px 40px rgba(127,166,214,.25);
-  animation:breathe 3s ease-in-out infinite;
-}
-@keyframes breathe{50%{transform:scale(1.05);box-shadow:0 0 0 1px rgba(255,255,255,.3) inset,0 10px 60px rgba(127,166,214,.45)}}
+.waves{position:relative;width:180px;height:180px;display:grid;place-items:center}
+.waves span{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,201,90,.55);animation:wave 3s ease-out infinite}
+.waves span:nth-child(2){animation-delay:1s}.waves span:nth-child(3){animation-delay:2s}
+@keyframes wave{0%{transform:scale(.35);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.waves b{font-family:var(--deva);font-weight:400;font-size:4.5rem;color:var(--marigold);text-shadow:0 0 30px rgba(243,154,43,.6)}
+#veil h2{font-family:var(--script);font-weight:400;font-size:clamp(2.6rem,10vw,4rem);color:var(--ivory)}
+#veil p{font-style:italic;font-size:1.2rem;color:var(--mist);opacity:.85;max-width:340px}
+#veil button{margin-top:.4rem;font-family:var(--deco);letter-spacing:.16em;font-size:.85rem;color:var(--night);
+  background:linear-gradient(135deg,var(--marigold),var(--saffron));border:none;padding:1rem 2.2rem;border-radius:999px;cursor:pointer;
+  box-shadow:0 10px 40px rgba(243,154,43,.35);animation:breathe 3s ease-in-out infinite}
+#veil small{font-style:italic;color:var(--mist);opacity:.6;font-size:.95rem}
+@keyframes breathe{50%{transform:scale(1.06);box-shadow:0 10px 60px rgba(243,154,43,.55)}}
 
-/* ---------- ornaments ---------- */
-.divider{display:flex;align-items:center;justify-content:center;gap:1rem;color:var(--gold);margin:1.4rem auto}
-.divider::before,.divider::after{content:"";height:1px;width:min(120px,22vw);background:linear-gradient(90deg,transparent,var(--gold))}
+#sound{position:fixed;right:18px;bottom:18px;z-index:75;display:flex;align-items:center;gap:.6rem;
+  padding:.6rem 1rem .6rem .8rem;border-radius:999px;border:1px solid rgba(255,201,90,.45);
+  background:rgba(29,20,70,.75);backdrop-filter:blur(8px);color:var(--marigold);cursor:pointer;font-family:var(--serif);font-style:italic;font-size:1rem}
+.eq{display:flex;gap:3px;align-items:flex-end;height:18px}
+.eq i{width:3px;background:var(--marigold);border-radius:2px;height:4px}
+#sound.on .eq i{animation:eq 1s ease-in-out infinite}
+#sound.on .eq i:nth-child(2){animation-delay:.2s}#sound.on .eq i:nth-child(3){animation-delay:.45s}#sound.on .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+
+.divider{display:flex;align-items:center;justify-content:center;gap:1rem;color:var(--marigold);margin:1.3rem auto}
+.divider::before,.divider::after{content:"";height:1px;width:min(120px,22vw);background:linear-gradient(90deg,transparent,var(--marigold))}
 .divider::after{transform:scaleX(-1)}
-.divider span{font-size:1.2rem}
-
-/* ---------- hero ---------- */
-.hero{
-  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:4rem 1.5rem;position:relative;
-}
-.arch{
-  position:relative;padding:4.5rem 2.5rem 3rem;max-width:620px;width:100%;
-  border:1.5px solid rgba(127,166,214,.55);
-  border-radius:300px 300px 18px 18px;
-  background:linear-gradient(180deg,rgba(125,26,46,.35),rgba(42,6,16,.2));
-  box-shadow:0 0 0 8px rgba(42,6,16,.4), 0 0 0 9px rgba(127,166,214,.25), 0 40px 80px rgba(0,0,0,.35);
-}
-.arch::before{content:"✦";position:absolute;top:-14px;left:50%;transform:translateX(-50%);color:var(--gold);background:var(--maroon-deep);padding:0 .6rem;font-size:1.3rem}
-.hero .kicker{font-family:var(--deco);letter-spacing:.35em;font-size:.78rem;color:var(--gold-soft);text-transform:uppercase}
-.hero h1{
-  font-family:var(--script);font-weight:400;
-  font-size:clamp(4.2rem,17vw,8.5rem);line-height:1.05;margin:.6rem 0 .2rem;
-  background:linear-gradient(180deg,#ffffff 10%,var(--gold-soft) 55%,var(--gold) 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 4px 22px rgba(127,166,214,.4));
-}
-.hero .urdu-sub{font-family:var(--script);font-size:clamp(2rem,6vw,2.6rem);color:var(--rose);line-height:1.4}
-.hero .tag{font-style:italic;font-size:clamp(1.15rem,3.6vw,1.45rem);color:var(--blush);max-width:440px;margin:0 auto;line-height:1.6}
-.scroll-cue{margin-top:3rem;font-family:var(--deco);font-size:.7rem;letter-spacing:.3em;color:var(--gold);opacity:.8;animation:float 2.6s ease-in-out infinite;text-decoration:none}
-@keyframes float{50%{transform:translateY(8px)}}
-
-/* ---------- sections ---------- */
 section{padding:5rem 1.25rem;position:relative}
 .wrap{max-width:1180px;margin:0 auto}
-.heading{text-align:center;margin-bottom:2.5rem}
-.heading .eyebrow{font-family:var(--deco);letter-spacing:.3em;font-size:.72rem;color:var(--gold);text-transform:uppercase}
-.heading h2{font-family:var(--script);font-weight:400;font-size:clamp(3rem,10vw,5rem);color:var(--gold-soft);line-height:1.15;margin-top:.3rem}
-.heading .meaning{font-style:italic;color:var(--rose);font-size:1.1rem}
-
-/* letter */
-.letter{
-  max-width:720px;margin:0 auto;padding:clamp(2rem,6vw,3.5rem);
-  background:linear-gradient(170deg,#f7f9fd 0%,#e4ecf7 100%);
-  color:#3a0b16;border-radius:6px;position:relative;
-  box-shadow:0 30px 70px rgba(0,0,0,.4), 0 0 0 1px rgba(127,166,214,.5) inset, 0 0 0 10px #e4ecf7 inset, 0 0 0 11px rgba(125,26,46,.25) inset;
-  transform:rotate(-.6deg);
-}
-.letter .seal{
-  position:absolute;right:clamp(1rem,4vw,2rem);top:-26px;width:62px;height:62px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#a8293f,#5b0e1f 70%);
-  display:grid;place-items:center;color:var(--gold-soft);font-family:var(--script);font-size:1.9rem;
-  box-shadow:0 6px 16px rgba(0,0,0,.35), inset 0 0 0 3px rgba(0,0,0,.12);
-}
-.letter .salutation{font-family:var(--script);font-size:clamp(2.2rem,7vw,2.8rem);color:var(--wine);margin-bottom:1rem}
-.letter p{font-size:clamp(1.12rem,3.2vw,1.28rem);line-height:1.85;margin-bottom:1.15rem}
-.letter em{color:var(--wine)}
-.letter .urdu-line{font-family:var(--script);font-size:2rem;color:var(--wine);text-align:center;line-height:1.4;margin:1.4rem 0}
-.letter .sign{font-family:var(--script);font-size:2.2rem;color:var(--wine);text-align:right;margin-top:1.4rem}
-
-/* chapter nav */
-.chapters-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:0 auto 3rem;max-width:900px}
-.chapters-nav a{
-  font-family:var(--serif);font-style:italic;font-size:1.05rem;color:var(--blush);text-decoration:none;
-  padding:.45rem 1.1rem;border:1px solid rgba(127,166,214,.35);border-radius:999px;transition:.3s;
-  background:rgba(91,14,31,.35);
-}
-.chapters-nav a:hover{background:var(--gold);color:var(--maroon-deep);border-color:var(--gold)}
-
-/* chapter */
-.chapter{margin-bottom:5rem}
-.chapter-head{text-align:center;margin-bottom:2rem}
-.chapter-head .num{font-family:var(--deco);color:var(--gold);letter-spacing:.3em;font-size:.75rem}
-.chapter-head h3{font-family:var(--script);font-weight:400;font-size:clamp(2.6rem,8vw,3.8rem);color:var(--gold-soft);line-height:1.2}
-.chapter-head .urdu{display:none}
-.chapter-head p{font-style:italic;color:var(--blush);max-width:560px;margin:.4rem auto 0;font-size:1.15rem;line-height:1.6;opacity:.9}
-
-/* gallery: masonry */
-.grid{column-count:4;column-gap:14px}
-@media(max-width:1000px){.grid{column-count:3}}
-@media(max-width:680px){.grid{column-count:2;column-gap:10px}}
-.ph{
-  break-inside:avoid;margin-bottom:14px;position:relative;cursor:zoom-in;
-  border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#4a0c1a,#2f0711);
-  box-shadow:0 10px 26px rgba(0,0,0,.35);
-  opacity:0;transform:translateY(24px);transition:opacity .9s ease, transform .9s ease;
-}
-@media(max-width:680px){.ph{margin-bottom:10px}}
-.ph.show{opacity:1;transform:none}
-.ph img{display:block;width:100%;height:auto;transition:transform 1.2s ease, filter .6s;filter:saturate(.95)}
-.ph::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(127,166,214,.25);pointer-events:none;transition:.4s}
-.ph:hover img{transform:scale(1.05);filter:saturate(1.1)}
-.ph:hover::after{box-shadow:inset 0 0 0 2px rgba(127,166,214,.7)}
-.ph .heart{position:absolute;right:10px;bottom:8px;color:#fff;opacity:0;transition:.4s;font-size:1.1rem;text-shadow:0 2px 8px rgba(0,0,0,.5)}
-.ph:hover .heart{opacity:.9}
-
-/* interlude quotes */
-.interlude{text-align:center;max-width:640px;margin:0 auto 5rem;padding:0 1rem}
-.interlude .q{font-family:var(--script);font-size:clamp(2rem,6.5vw,3rem);color:var(--gold-soft);line-height:1.35}
-.interlude .t{font-style:italic;color:var(--rose);margin-top:.6rem;font-size:1.1rem}
-
-/* closing */
-.closing{text-align:center;padding:6rem 1.5rem 7rem}
-.closing .big{font-family:var(--script);font-size:clamp(3rem,11vw,6rem);line-height:1.1;
-  background:linear-gradient(180deg,#ffffff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.closing p{font-size:clamp(1.15rem,3.4vw,1.35rem);line-height:1.85;max-width:620px;margin:1.2rem auto 0;color:var(--blush)}
-.closing .urdu{font-family:var(--script);font-size:clamp(2.2rem,7vw,3rem);color:var(--gold-soft);line-height:1.4;margin-top:2rem}
-.closing .forever{font-family:var(--deco);letter-spacing:.3em;font-size:.75rem;color:var(--gold);margin-top:2rem}
-.heartbeat{display:inline-block;font-size:2rem;color:#d4405e;margin-top:1.5rem;animation:beat 1.4s ease-in-out infinite}
-@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
-footer{text-align:center;padding:2rem 1rem 3rem;font-style:italic;color:rgba(242,217,207,.5);font-size:.95rem}
-
-/* lightbox */
-#lb{position:fixed;inset:0;z-index:60;background:rgba(20,3,8,.94);display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
-#lb.on{display:flex}
-#lb img{max-width:92vw;max-height:84vh;border-radius:8px;box-shadow:0 0 0 1px rgba(127,166,214,.5),0 30px 80px rgba(0,0,0,.6);object-fit:contain}
-#lb .cap{position:absolute;bottom:3vh;left:0;right:0;text-align:center;font-family:var(--script);font-size:1.8rem;color:var(--gold-soft)}
-#lb button{position:absolute;background:rgba(91,14,31,.6);border:1px solid rgba(127,166,214,.45);color:var(--gold-soft);
-  width:48px;height:48px;border-radius:50%;font-size:1.4rem;cursor:pointer;display:grid;place-items:center;transition:.25s}
-#lb button:hover{background:var(--gold);color:var(--maroon-deep)}
-#lb .x{top:18px;right:18px}
-#lb .prev{left:18px;top:50%;transform:translateY(-50%)}
-#lb .next{right:18px;top:50%;transform:translateY(-50%)}
-@media(max-width:680px){#lb .prev,#lb .next{top:auto;bottom:14px;transform:none}#lb .cap{bottom:76px;font-size:1.5rem}}
 .reveal{opacity:0;transform:translateY(30px);transition:1.1s ease}
 .reveal.show{opacity:1;transform:none}
+.heading{text-align:center;margin-bottom:2.5rem}
+.heading .eyebrow{font-family:var(--deco);letter-spacing:.3em;font-size:.72rem;color:var(--peacock);text-transform:uppercase}
+.heading h2{font-family:var(--script);font-weight:400;font-size:clamp(3rem,10vw,5rem);color:var(--marigold);line-height:1.15;margin-top:.3rem}
+.heading .meaning{font-style:italic;color:var(--mist);font-size:1.15rem}
 </style>
 </head>
 <body>
 <div class="sky"></div>
-<canvas id="petals"></canvas>
+<svg class="mandala" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="#ffc95a" stroke-width=".4" id="mg"></g></svg>
+<canvas id="notesbg"></canvas>
+<div id="taps"></div>
 
 <div id="veil">
-  <div class="urdu">for you</div>
-  <p>a few hundred moments, kept with love</p>
-  <button id="open">OPEN, SWARALI</button>
+  <div class="waves"><span></span><span></span><span></span><b>सा</b></div>
+  <h2>for Swarali</h2>
+  <p>a little raag, a few hundred memories, and one quiet heart</p>
+  <button id="open">BEGIN THE ALAAP</button>
+  <small>turn your sound on · tap anywhere to play a note</small>
 </div>
 
+<button id="sound" aria-label="Toggle music"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="slabel">music off</span></button>
+
+<style>
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 1.5rem;position:relative}
+.frame{position:relative;padding:4rem 2.2rem 2.6rem;max-width:640px;width:100%;border-radius:320px 320px 22px 22px;
+  border:1.5px solid rgba(255,201,90,.55);background:linear-gradient(180deg,rgba(58,37,128,.55),rgba(15,10,36,.25));
+  box-shadow:0 0 0 8px rgba(15,10,36,.45),0 0 0 9px rgba(31,163,160,.35),0 40px 80px rgba(0,0,0,.4)}
+.frame::before{content:"🪷";position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:1.6rem;background:var(--indigo);padding:0 .5rem;border-radius:50%}
+.kicker{font-family:var(--deco);letter-spacing:.32em;font-size:.75rem;color:var(--peacock);text-transform:uppercase}
+.hero h1{font-family:var(--script);font-weight:400;font-size:clamp(4.2rem,17vw,8.5rem);line-height:1.05;margin:.5rem 0 .1rem;
+  background:linear-gradient(180deg,#fff6e6 10%,var(--marigold) 55%,var(--saffron) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 24px rgba(243,154,43,.35))}
+.sargam{display:flex;justify-content:center;flex-wrap:wrap;gap:.2rem .7rem;font-family:var(--deva);font-size:clamp(1.4rem,5vw,1.9rem);color:var(--mist);margin:.6rem 0}
+.sargam span{display:inline-block;animation:sing 4.8s ease-in-out infinite;cursor:pointer}
+@keyframes sing{0%,100%{transform:none;color:var(--mist)}6%{transform:translateY(-10px);color:var(--marigold);text-shadow:0 0 14px rgba(255,201,90,.8)}14%{transform:none}}
+.tag{font-style:italic;font-size:clamp(1.15rem,3.6vw,1.45rem);color:var(--mist);max-width:460px;margin:0 auto;line-height:1.6}
+.tag em{color:var(--marigold)}
+.strings{display:flex;justify-content:center;gap:26px;height:90px;margin:1.6rem auto .4rem}
+.strings i{width:3px;height:100%;background:linear-gradient(var(--marigold),rgba(255,201,90,.15));border-radius:2px;cursor:pointer;position:relative}
+.strings i::after{content:"";position:absolute;inset:0 -10px}
+.strings i.pluck{animation:vib .9s ease-out}
+@keyframes vib{0%,100%{transform:none}10%{transform:translateX(4px)}20%{transform:translateX(-4px)}30%{transform:translateX(3px)}40%{transform:translateX(-2px)}55%{transform:translateX(1px)}}
+.hint{font-style:italic;font-size:.95rem;color:var(--mist);opacity:.6}
+.scroll-cue{margin-top:2.4rem;font-family:var(--deco);font-size:.7rem;letter-spacing:.3em;color:var(--marigold);opacity:.85;animation:float 2.6s ease-in-out infinite;text-decoration:none}
+@keyframes float{50%{transform:translateY(8px)}}
+</style>
 <header class="hero">
-  <div class="arch reveal">
-    <div class="kicker">A little world of us</div>
+  <div class="frame reveal">
+    <div class="kicker">A raag composed of us</div>
     <h1>Swarali</h1>
-    <div class="urdu-sub">my favourite person</div>
-    <div class="divider"><span>❦</span></div>
-    <p class="tag">the girl who stole my heart, and quietly made a home in it</p>
+    <div class="sargam" id="sargam"></div>
+    <div class="divider"><span>𝄞</span></div>
+    <p class="tag">even your name holds a melody. <em>Swar</em> means a musical note, and to me you were the sweetest one</p>
+    <div class="strings" id="strings"><i></i><i></i><i></i><i></i></div>
+    <div class="hint">pluck the tanpura · tap the sargam</div>
   </div>
-  <a href="#letter" class="scroll-cue">SCROLL ✦ SLOWLY</a>
+  <a href="#letter" class="scroll-cue">SCROLL · LIKE A SLOW ALAAP</a>
 </header>
 
+<style>
+.letter{max-width:720px;margin:0 auto;padding:clamp(2rem,6vw,3.5rem);background:linear-gradient(170deg,#fff8ea 0%,#fbe9cc 100%);color:#2a1745;border-radius:6px;position:relative;
+  box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 1px rgba(243,154,43,.5) inset,0 0 0 10px #fbe9cc inset,0 0 0 11px rgba(44,29,99,.25) inset;transform:rotate(-.5deg)}
+.letter::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--saffron) 0 14px,var(--peacock) 14px 28px,var(--lotus) 28px 42px);border-radius:0 0 6px 6px;opacity:.8}
+.seal{position:absolute;right:clamp(1rem,4vw,2rem);top:-28px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd27a,#f39a2b 70%);
+  display:grid;place-items:center;font-size:1.8rem;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.salutation{font-family:var(--script);font-size:clamp(2.2rem,7vw,2.8rem);color:#6b2fa0;margin-bottom:1rem}
+.letter p{font-size:clamp(1.12rem,3.2vw,1.28rem);line-height:1.85;margin-bottom:1.15rem}
+.letter em{color:#b0560a}
+.hline{font-family:var(--deva);font-size:clamp(1.2rem,4vw,1.45rem);color:#6b2fa0;text-align:center;line-height:1.9;margin:1.5rem 0}
+.sign{font-family:var(--script);font-size:2.2rem;color:#6b2fa0;text-align:right;margin-top:1.2rem}
+</style>
 <section id="letter">
-  <div class="heading reveal">
-    <div class="eyebrow">A letter</div>
-    <h2>Before the photographs</h2>
-  </div>
+  <div class="heading reveal"><div class="eyebrow">Bandish</div><h2>A letter, before the music</h2><div class="meaning">a bandish is the composition a singer keeps returning to. This is mine.</div></div>
   <article class="letter reveal">
-    <div class="seal">S</div>
-    <div class="salutation">Dear Swarali,</div>
-    <p>I've started this letter a hundred times in my head, and every time it came back to the same simple truth. You made my days softer, brighter, and so much happier than they had any right to be.</p>
-    <p>I'll say it plainly, once, because you deserve to hear it in full: I loved you. Not a little, not in passing. I loved you in the ordinary moments most of all: the way you laughed before the joke was even finished, the walks that ran longer than they needed to, the photos where you pretended to be annoyed and then smiled anyway.</p>
-    <p>Life wrote our story a little differently than my heart did. You were already someone else's, and I understood. Some people come into your life to stay, and some come to teach you what it feels like to love someone without asking for anything back. You taught me that, and I'm grateful.</p>
-    <div class="urdu-line">every moment, lit up by you</div>
-    <p>So this is my last token of love. Every picture in here is a day I'm glad I lived. Scroll through them slowly, smile at the silly ones, and remember that somewhere, someone thinks the world is a little brighter because you're in it.</p>
-    <p>Be happy, <em>Swarali</em>. Truly, deeply happy. That's all I've ever wanted for you.</p>
+    <div class="seal">🎼</div>
+    <div class="salutation">Priye Swarali,</div>
+    <p>Every raag begins with the <em>tanpura</em>, that steady drone that never stops and never asks to be noticed. The alaap, the taans and the whole performance rest on it. I think that is the closest I can come to explaining how I feel about you.</p>
+    <p>I'll say it plainly, once, because you deserve to hear it in full: I loved you. Not a little, not in passing. I loved the way you laughed before the joke was even finished, the walks that ran longer than they needed to, and above all the way you sang, as if for those few minutes the whole world had gone quiet just to listen.</p>
+    <p>Life composed our song differently from how my heart had imagined it. You were already someone else's, and I understood. Some people come into your life to stay, and some come to teach you what it means to love without asking for anything back. You taught me that, and I am grateful.</p>
+    <div class="hline">प्रिये, हम राधा-कृष्ण तो नहीं,<br>बस दो लोग हैं जिन्होंने एक-दूसरे को चाहा,<br>पर जीवन से एक-दूसरे को माँग न सके।</div>
+    <p>So this is my last token of love. Every photograph here is a day I'm glad I lived. Look through them slowly, smile at the silly ones, and never stop singing. Somewhere, someone will always be listening.</p>
     <div class="sign">— Srinjoy</div>
   </article>
 </section>
 
+<style>
+.chapters-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin:0 auto 3rem;max-width:900px}
+.chapters-nav a{font-style:italic;font-size:1.05rem;color:var(--mist);text-decoration:none;padding:.45rem 1.1rem;border:1px solid rgba(31,163,160,.5);border-radius:999px;background:rgba(29,20,70,.5);transition:.3s}
+.chapters-nav a:hover{background:var(--marigold);color:var(--night);border-color:var(--marigold)}
+.chapter{margin-bottom:5rem}
+.chapter-head{text-align:center;margin-bottom:2rem}
+.chapter-head .num{font-family:var(--deco);color:var(--peacock);letter-spacing:.3em;font-size:.75rem}
+.chapter-head h3{font-family:var(--script);font-weight:400;font-size:clamp(2.6rem,8vw,3.8rem);color:var(--marigold);line-height:1.2}
+.chapter-head .deva{font-family:var(--deva);color:var(--lotus);font-size:1.4rem}
+.chapter-head p{font-style:italic;color:var(--mist);max-width:580px;margin:.4rem auto 0;font-size:1.15rem;line-height:1.6;opacity:.9}
+.grid{column-count:4;column-gap:14px}
+@media(max-width:1000px){.grid{column-count:3}}
+@media(max-width:680px){.grid{column-count:2;column-gap:10px}}
+.ph{break-inside:avoid;margin-bottom:14px;position:relative;cursor:zoom-in;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#2c1d63,#140d33);
+  box-shadow:0 10px 26px rgba(0,0,0,.4);opacity:0;transform:translateY(24px) scale(.97);transition:opacity .9s ease,transform .9s ease}
+@media(max-width:680px){.ph{margin-bottom:10px}}
+.ph.show{opacity:1;transform:none}
+.ph img{display:block;width:100%;height:auto;transition:transform 1.2s ease}
+.ph::after{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,201,90,.25);pointer-events:none;transition:.4s}
+.ph:hover img{transform:scale(1.05)}
+.ph:hover::after{box-shadow:inset 0 0 0 2px rgba(255,201,90,.8)}
+.ph .note{position:absolute;right:10px;bottom:8px;font-size:1.1rem;opacity:0;transition:.4s;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.ph:hover .note{opacity:1;transform:translateY(-4px)}
+.interlude{text-align:center;max-width:640px;margin:0 auto 5rem;padding:0 1rem}
+.interlude .q{font-family:var(--script);font-size:clamp(2rem,6.5vw,3rem);color:var(--marigold);line-height:1.35}
+.interlude .t{font-style:italic;color:var(--lotus);margin-top:.6rem;font-size:1.1rem}
+.interlude .staff{font-size:1.6rem;letter-spacing:.6rem;color:var(--peacock);margin-bottom:.6rem;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+</style>
 <section id="gallery">
   <div class="wrap">
-    <div class="heading reveal">
-      <div class="eyebrow">Our gallery</div>
-      <h2>Us, in pictures</h2>
-      <div class="meaning">everything that bloomed while you were around</div>
-    </div>
+    <div class="heading reveal"><div class="eyebrow">Our raag, in seven movements</div><h2>Us, in pictures</h2><div class="meaning">every photo a note; together, a song I'll keep humming</div></div>
     <nav class="chapters-nav reveal" id="nav"></nav>
     <div id="chapters"></div>
   </div>
 </section>
 
+<style>
+.closing{text-align:center;padding:6rem 1.5rem 7rem}
+.closing .big{font-family:var(--script);font-size:clamp(3rem,11vw,6rem);line-height:1.1;background:linear-gradient(180deg,#fff6e6,var(--saffron));-webkit-background-clip:text;background-clip:text;color:transparent}
+.closing p{font-size:clamp(1.15rem,3.4vw,1.35rem);line-height:1.85;max-width:620px;margin:1.2rem auto 0;color:var(--mist)}
+.closing .deva{font-family:var(--deva);font-size:clamp(1.4rem,5vw,2rem);color:var(--marigold);line-height:1.8;margin-top:2rem}
+.closing .sam{font-family:var(--deco);letter-spacing:.3em;font-size:.75rem;color:var(--peacock);margin-top:2rem}
+.heartbeat{display:inline-block;font-size:2rem;margin-top:1.5rem;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+footer{text-align:center;padding:2rem 1rem 5rem;font-style:italic;color:rgba(232,221,255,.5);font-size:.95rem}
+</style>
 <section class="closing">
-  <div class="big reveal">Goodbye, my love</div>
-  <div class="divider"><span>❦</span></div>
-  <p class="reveal">I don't need this to end differently. I just needed you to know that you were loved — completely, honestly, and with nothing asked in return. Wherever life takes you, may it be gentle, and may it always be full of the light you gave so freely to everyone around you.</p>
-  <p class="reveal">If you ever look back at these, I hope you smile.</p>
-  <div class="urdu reveal">always stay happy</div>
-  <div class="reveal"><span class="heartbeat">♥</span></div>
-  <div class="forever reveal">ALWAYS · IN SOME QUIET CORNER OF MY HEART</div>
+  <div class="big reveal">The song goes on</div>
+  <div class="divider"><span>𝄞</span></div>
+  <p class="reveal">A raag never really ends. The tanpura keeps humming long after the singer has stopped. That's how this will be: quiet, steady, asking for nothing. Wherever life takes you, may it be gentle, and may you never stop singing.</p>
+  <div class="deva reveal">प्रिये, तुम्हें पता भी न चला,<br>और मैं उम्र भर तुम्हें चाहता रहा।</div>
+  <div class="reveal"><span class="heartbeat">🎶</span></div>
+  <div class="sam reveal">SAM · WHERE EVERY CYCLE RETURNS · ALWAYS</div>
 </section>
+<footer>composed with all my heart, for Swarali</footer>
 
-<footer>made with all my heart, for Swarali</footer>
-
+<style>
+#lb{position:fixed;inset:0;z-index:90;background:rgba(10,6,26,.95);display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+#lb.on{display:flex}
+#lb img{max-width:92vw;max-height:84vh;border-radius:8px;box-shadow:0 0 0 1px rgba(255,201,90,.5),0 30px 80px rgba(0,0,0,.6);object-fit:contain}
+#lb .cap{position:absolute;bottom:3vh;left:0;right:0;text-align:center;font-family:var(--script);font-size:1.8rem;color:var(--marigold)}
+#lb button{position:absolute;background:rgba(44,29,99,.7);border:1px solid rgba(255,201,90,.5);color:var(--marigold);width:48px;height:48px;border-radius:50%;font-size:1.4rem;cursor:pointer;display:grid;place-items:center;transition:.25s}
+#lb button:hover{background:var(--marigold);color:var(--night)}
+#lb .x{top:18px;right:18px}
+#lb .prev{left:18px;top:50%;transform:translateY(-50%)}
+#lb .next{right:18px;top:50%;transform:translateY(-50%)}
+@media(max-width:680px){#lb .prev,#lb .next{top:auto;bottom:14px;transform:none}#lb .cap{bottom:76px;font-size:1.5rem}}
+</style>
 <div id="lb">
   <button class="x" aria-label="Close">✕</button>
   <button class="prev" aria-label="Previous">‹</button>
-  <img alt="">
+  <img alt="" referrerpolicy="no-referrer">
   <button class="next" aria-label="Next">›</button>
   <div class="cap"></div>
 </div>
 
 <script src="photos.js"></script>
 <script>
-// ---------- chapters ----------
-const BASE = 'https://lh3.googleusercontent.com/pw/';
-const photos = window.PHOTOS.map(s => { const [id,w,h] = s.split(' '); return {id, w:+w, h:+h}; });
+{
+/* ---------- mandala ---------- */
+const mg = document.getElementById('mg');
+let m = '';
+for (let i = 0; i < 24; i++) {
+  m += `<ellipse cx="0" cy="-55" rx="9" ry="30" transform="rotate(${i*15})"/>`;
+  m += `<circle cx="0" cy="-88" r="4" transform="rotate(${i*15 + 7.5})"/>`;
+}
+m += '<circle r="20"/><circle r="32"/><circle r="70"/><circle r="96"/>';
+for (let i = 0; i < 12; i++) m += `<path d="M0 -20 Q 10 -26 0 -32 Q -10 -26 0 -20" transform="rotate(${i*30})"/>`;
+mg.innerHTML = m;
 
+/* ---------- audio: an original Raag Bhupali alaap, synthesised live ---------- */
+// Bhupali swaras: Sa Re Ga Pa Dha (just intonation). Sa = 220 Hz.
+const SA = 220;
+const SW = [
+  {n:'सा', r:1}, {n:'रे', r:9/8}, {n:'ग', r:5/4}, {n:'प', r:3/2}, {n:'ध', r:5/3},
+  {n:'सां', r:2}, {n:'रें', r:9/4}, {n:'गं', r:5/2}
+];
+let ctx = null, master = null, wet = null, playing = false, timer = null;
+let nextDrone = 0, droneStep = 0, nextMel = 0, melIdx = 3, lastF = 0;
+const sBtn = document.getElementById('sound'), sLab = document.getElementById('slabel');
+
+function initAudio(){
+  if (ctx) return true;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return false;
+  ctx = new AC();
+  master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+  const d1 = ctx.createDelay(1), d2 = ctx.createDelay(1), fb = ctx.createGain(), lp = ctx.createBiquadFilter();
+  d1.delayTime.value = .31; d2.delayTime.value = .47; fb.gain.value = .38; lp.type = 'lowpass'; lp.frequency.value = 2200;
+  wet = ctx.createGain(); wet.gain.value = .9;
+  wet.connect(d1); d1.connect(lp); lp.connect(d2); d2.connect(fb); fb.connect(d1);
+  lp.connect(master); d2.connect(master);
+  return true;
+}
+function wake(){ if (initAudio() && ctx.state !== 'running') ctx.resume(); return !!ctx; }
+function out(node, dry){ const g = ctx.createGain(); g.gain.value = dry; node.connect(g); g.connect(master); node.connect(wet); }
+
+function tanpura(f, t, vol){
+  const g = ctx.createGain(), lp = ctx.createBiquadFilter();
+  lp.type = 'lowpass'; lp.Q.value = 2;
+  lp.frequency.setValueAtTime(3200, t); lp.frequency.exponentialRampToValueAtTime(700, t + 3.5);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .03); g.gain.exponentialRampToValueAtTime(.0008, t + 4.6);
+  [0, 3.5, -3].forEach((det, i) => {
+    const o = ctx.createOscillator(); o.type = i ? 'triangle' : 'sawtooth';
+    o.frequency.value = f; o.detune.value = det; o.connect(lp); o.start(t); o.stop(t + 4.8);
+  });
+  lp.connect(g); out(g, .8);
+}
+function flute(f, from, t, dur, vol){
+  const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain(), g2 = ctx.createGain();
+  o.type = 'sine'; o2.type = 'triangle';
+  [o, o2].forEach(x => { x.frequency.setValueAtTime(from || f, t); x.frequency.exponentialRampToValueAtTime(f, t + (from ? .28 : .01)); });
+  o2.detune.value = 1200;
+  lfo.frequency.value = 5.2; lg.gain.value = f * .006; lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
+  g2.gain.value = .12; o2.connect(g2); g2.connect(g); o.connect(g);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .18); g.gain.setValueAtTime(vol * .9, t + dur * .7); g.gain.exponentialRampToValueAtTime(.0005, t + dur + .35);
+  [o, o2, lfo].forEach(x => { x.start(t); x.stop(t + dur + .45); });
+  out(g, .7);
+}
+function santoor(f, vol){
+  if (!ctx) return;
+  const t = ctx.currentTime, g = ctx.createGain();
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .005); g.gain.exponentialRampToValueAtTime(.0005, t + 1.6);
+  [[1, 'triangle', 1], [2, 'sine', .35], [3.01, 'sine', .12]].forEach(([mul, type, lv]) => {
+    const o = ctx.createOscillator(), og = ctx.createGain(); o.type = type; o.frequency.value = f * mul; og.gain.value = lv;
+    o.connect(og); og.connect(g); o.start(t); o.stop(t + 1.7);
+  });
+  out(g, .9);
+  // let taps be heard even when background music is off
+  if (!playing){ const t2 = ctx.currentTime; master.gain.cancelScheduledValues(t2); master.gain.setValueAtTime(.9, t2); }
+}
+function schedule(){
+  const now = ctx.currentTime;
+  while (nextDrone < now + 1.2){
+    const pat = [SA * 3/4, SA, SA, SA / 2];               // Pa  Sa  Sa  Sa(low)
+    tanpura(pat[droneStep % 4], nextDrone, droneStep % 4 === 3 ? .13 : .1);
+    droneStep++; nextDrone += 1.05;
+  }
+  while (nextMel < now + 1.2){
+    if (Math.random() < .18){ nextMel += 1.2 + Math.random() * 1.6; lastF = 0; continue; }   // a breath
+    const step = [-2, -1, -1, 1, 1, 2, 0][Math.floor(Math.random() * 7)];
+    melIdx = Math.max(0, Math.min(SW.length - 1, melIdx + step));
+    const f = SA * SW[melIdx].r;
+    const rest = [0, 2, 3, 5].includes(melIdx);
+    const dur = rest && Math.random() < .5 ? 1.8 + Math.random() * 1.4 : .6 + Math.random() * .7;
+    flute(f, lastF && Math.random() < .45 ? lastF : 0, nextMel, dur, .09);
+    lastF = f; nextMel += dur + .08;
+  }
+}
+function startMusic(){
+  if (!wake()) return;
+  const t = ctx.currentTime;
+  master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(.9, t + 2.5);
+  if (nextDrone < t) nextDrone = t + .1;
+  if (nextMel < t) nextMel = t + 4.5;        // let the tanpura settle before the alaap begins
+  clearInterval(timer); timer = setInterval(schedule, 250); schedule();
+  playing = true; sBtn.classList.add('on'); sLab.textContent = 'music on';
+}
+function stopMusic(){
+  if (!ctx) return;
+  clearInterval(timer); playing = false;
+  sBtn.classList.remove('on'); sLab.textContent = 'music off';
+  const t = ctx.currentTime;
+  master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0, t + .8);
+  nextDrone = 0; nextMel = 0;
+}
+sBtn.addEventListener('pointerdown', e => e.stopPropagation());
+sBtn.addEventListener('click', () => { playing ? stopMusic() : startMusic(); });
+document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend(); else if (playing) ctx.resume(); });
+
+/* ---------- tap: music emojis + a swara ---------- */
+const taps = document.getElementById('taps');
+const EMO = ['🎵','🎶','🎼','🪕','🪷','✨','🎵','🎶','🪈','💛'];
+function burst(x, y, n){
+  const ring = document.createElement('div'); ring.className = 'ring'; ring.style.left = x + 'px'; ring.style.top = y + 'px';
+  taps.appendChild(ring); setTimeout(() => ring.remove(), 950);
+  for (let i = 0; i < n; i++){
+    const s = document.createElement('span'); s.className = 'burst';
+    s.textContent = EMO[Math.floor(Math.random() * EMO.length)];
+    const ang = Math.random() * Math.PI * 2, dist = 50 + Math.random() * 90;
+    s.style.left = x + 'px'; s.style.top = y + 'px';
+    s.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+    s.style.setProperty('--dy', (Math.sin(ang) * dist - 40) + 'px');
+    s.style.setProperty('--r', (Math.random() * 80 - 40) + 'deg');
+    s.style.fontSize = (16 + Math.random() * 14) + 'px';
+    taps.appendChild(s); setTimeout(() => s.remove(), 1350);
+  }
+}
+function swaraAt(x, y, idx){
+  const i = idx == null ? Math.floor(Math.random() * SW.length) : idx;
+  santoor(SA * SW[i].r, .16);
+  const s = document.createElement('span'); s.className = 'swara'; s.textContent = SW[i].n;
+  s.style.left = x + 'px'; s.style.top = (y - 20) + 'px'; taps.appendChild(s); setTimeout(() => s.remove(), 1450);
+}
+const lb = document.getElementById('lb');
+document.addEventListener('pointerdown', e => {
+  if (lb.classList.contains('on')) return;
+  wake();
+  burst(e.clientX, e.clientY, 7);
+  swaraAt(e.clientX, e.clientY);
+});
+
+/* ---------- veil ---------- */
+const openBtn = document.getElementById('open');
+openBtn.addEventListener('pointerdown', e => e.stopPropagation());
+openBtn.addEventListener('click', () => {
+  document.getElementById('veil').classList.add('gone');
+  startMusic();
+  burst(innerWidth / 2, innerHeight / 2, 18);
+});
+
+/* ---------- hero: sargam + tanpura strings ---------- */
+const sarg = document.getElementById('sargam');
+// shown as the full sargam; Ma and Ni (absent in Bhupali) play their nearest Bhupali swar
+const SARGAM = [['सा',0],['रे',1],['ग',2],['म',2],['प',3],['ध',4],['नि',4],['सां',5]];
+sarg.innerHTML = SARGAM.map((s, i) => `<span style="animation-delay:${i * .45}s" data-i="${s[1]}">${s[0]}</span>`).join('');
+sarg.addEventListener('pointerdown', e => {
+  const sp = e.target.closest('span'); if (!sp) return;
+  e.stopPropagation(); wake();
+  const r = sp.getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 6); swaraAt(r.left + r.width / 2, r.top, +sp.dataset.i);
+});
+const SF = [SA * 3/4, SA, SA, SA / 2];
+document.querySelectorAll('#strings i').forEach((s, i) => s.addEventListener('pointerdown', e => {
+  e.stopPropagation(); if (!wake()) return;
+  s.classList.remove('pluck'); void s.offsetWidth; s.classList.add('pluck');
+  tanpura(SF[i], ctx.currentTime, .16);
+  if (!playing){ master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(.9, ctx.currentTime); }
+  burst(e.clientX, e.clientY, 5);
+}));
+
+/* ---------- gallery ---------- */
+const BASE = 'https://lh3.googleusercontent.com/pw/';
+const photos = window.PHOTOS.map(s => { const [id, w, h] = s.split(' '); return {id, w:+w, h:+h}; });
 const CHAPTERS = [
-  {name:'Where It Began', urdu:'', line:'The first days. I didn\'t know yet how much they would come to mean.'},
-  {name:'All the Colours', urdu:'', line:'Purple lights, silly poses, and you making every frame look like a festival.'},
-  {name:'Soft Days', urdu:'', line:'Quiet mornings and gentle evenings, light as dew on a petal.'},
-  {name:'Little Journeys', urdu:'', line:'All the roads we took, and every one felt shorter with you beside me.'},
-  {name:'Moonlit', urdu:'', line:'Late laughs and long conversations I still replay in my head.'},
-  {name:'In Full Bloom', urdu:'', line:'A whole collection of happiness, one frame at a time.'},
-  {name:'Forever Kept', urdu:'', line:'The last pages, but never the last of you in my memory.'}
+  {name:'Alaap', deva:'आलाप', line:'The slow, wordless opening of a raag, feeling its way into the notes. Our first days were exactly that.'},
+  {name:'Jod', deva:'जोड़', line:'Where a quiet pulse enters. Somewhere in these, we started keeping the same rhythm.'},
+  {name:'Sargam', deva:'सरगम', line:'Sa, re, ga, ma: every colour, every silly pose, every note of you.'},
+  {name:'Meend', deva:'मींड', line:'The gentle glide from one note into the next. Soft days that slid into one another.'},
+  {name:'Taan', deva:'तान', line:'Fast, bright runs of notes: the laughter, the journeys, the days that flew.'},
+  {name:'Jhala', deva:'झाला', line:'The shimmering climax, when every string rings at once. Our happiest frames.'},
+  {name:'Sam', deva:'सम', line:'The first beat of the cycle, where every rhythm returns home. I will always come back to these.'}
 ];
 const INTERLUDES = [
-  {q:'In every picture, it was always you', t:''},
-  {q:'You were my favourite hello', t:'and my hardest goodbye'},
-  {q:'My heart chose you', t:'and it never asked me first'}
+  {q:'In every picture, it was always you', t:'like the swar a whole raag circles around'},
+  {q:'When you sang, the room went quiet', t:'and my heart went quieter still'},
+  {q:'My heart chose you', t:'the way a raag chooses its Sa'}
 ];
+const NOTE_EMO = ['🎵','🎶','🎼','🪷'];
 const per = Math.ceil(photos.length / CHAPTERS.length);
-const nav = document.getElementById('nav');
-const holder = document.getElementById('chapters');
-let flat = [];
-
+const nav = document.getElementById('nav'), holder = document.getElementById('chapters');
+const flat = [];
 CHAPTERS.forEach((c, ci) => {
-  const slice = photos.slice(ci*per, (ci+1)*per);
-  if(!slice.length) return;
-  const id = 'ch'+(ci+1);
-  nav.insertAdjacentHTML('beforeend', `<a href="#${id}">${c.name}</a>`);
-  const sec = document.createElement('div');
-  sec.className = 'chapter'; sec.id = id;
-  sec.innerHTML = `<div class="chapter-head reveal">
-      <div class="num">CHAPTER ${['I','II','III','IV','V','VI','VII'][ci]}</div>
-      <h3>${c.name}</h3><div class="urdu">${c.urdu}</div><p>${c.line}</p></div>
-    <div class="grid"></div>`;
+  const slice = photos.slice(ci * per, (ci + 1) * per);
+  if (!slice.length) return;
+  const id = 'ch' + (ci + 1);
+  nav.insertAdjacentHTML('beforeend', `<a href="#${id}">${c.name} · <span style="font-family:var(--deva)">${c.deva}</span></a>`);
+  const sec = document.createElement('div'); sec.className = 'chapter'; sec.id = id;
+  sec.innerHTML = `<div class="chapter-head reveal"><div class="num">MOVEMENT ${['I','II','III','IV','V','VI','VII'][ci]}</div>
+    <h3>${c.name}</h3><div class="deva">${c.deva}</div><p>${c.line}</p></div><div class="grid"></div>`;
   const grid = sec.querySelector('.grid');
   slice.forEach(p => {
     const idx = flat.length; flat.push({...p, chapter:c.name});
-    const fig = document.createElement('figure');
-    fig.className = 'ph';
-    fig.style.aspectRatio = `${p.w} / ${p.h}`;
-    fig.innerHTML = `<img loading="lazy" referrerpolicy="no-referrer" alt="Swarali, ${c.name}" src="${BASE}${p.id}=w700"><span class="heart">♥</span>`;
+    const fig = document.createElement('figure'); fig.className = 'ph'; fig.style.aspectRatio = `${p.w} / ${p.h}`;
+    fig.innerHTML = `<img loading="lazy" referrerpolicy="no-referrer" alt="Swarali, ${c.name}" src="${BASE}${p.id}=w700"><span class="note">${NOTE_EMO[idx % 4]}</span>`;
     fig.addEventListener('click', () => openLB(idx));
     grid.appendChild(fig);
   });
   holder.appendChild(sec);
-  if (ci % 2 === 1 && INTERLUDES[(ci-1)/2]) {
-    const it = INTERLUDES[(ci-1)/2];
-    holder.insertAdjacentHTML('beforeend', `<div class="interlude reveal"><div class="q">${it.q}</div><div class="t">${it.t}</div></div>`);
+  if (ci % 2 === 1 && INTERLUDES[(ci - 1) / 2]){
+    const it = INTERLUDES[(ci - 1) / 2];
+    holder.insertAdjacentHTML('beforeend', `<div class="interlude reveal"><div class="staff">♪ ♫ ♪</div><div class="q">${it.q}</div><div class="t">${it.t}</div></div>`);
   }
 });
 
-// ---------- reveal on scroll ----------
-const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} }), {rootMargin:'0px 0px -8% 0px'});
+/* ---------- reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.reveal, .ph').forEach(el => io.observe(el));
 
-// ---------- lightbox ----------
-const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), cap = lb.querySelector('.cap');
+/* ---------- lightbox ---------- */
+const lbImg = lb.querySelector('img'), cap = lb.querySelector('.cap');
 let cur = 0;
 function show(i){
   cur = (i + flat.length) % flat.length;
   const p = flat[cur];
   lbImg.src = `${BASE}${p.id}=w700`;
   const hi = new Image(); hi.referrerPolicy = 'no-referrer';
-  hi.onload = () => { if(flat[cur] === p) lbImg.src = hi.src; };
+  hi.onload = () => { if (flat[cur] === p) lbImg.src = hi.src; };
   hi.src = `${BASE}${p.id}=w2000`;
   cap.textContent = p.chapter;
+  if (ctx && playing) santoor(SA * SW[cur % SW.length].r, .07);
 }
-function openLB(i){ show(i); lb.classList.add('on'); document.body.style.overflow='hidden'; }
-function closeLB(){ lb.classList.remove('on'); document.body.style.overflow=''; }
-lbImg.referrerPolicy = 'no-referrer';
+function openLB(i){ show(i); lb.classList.add('on'); document.body.style.overflow = 'hidden'; }
+function closeLB(){ lb.classList.remove('on'); document.body.style.overflow = ''; }
 lb.querySelector('.x').onclick = closeLB;
-lb.querySelector('.prev').onclick = e => { e.stopPropagation(); show(cur-1); };
-lb.querySelector('.next').onclick = e => { e.stopPropagation(); show(cur+1); };
-lb.addEventListener('click', e => { if(e.target === lb) closeLB(); });
+lb.querySelector('.prev').onclick = e => { e.stopPropagation(); show(cur - 1); };
+lb.querySelector('.next').onclick = e => { e.stopPropagation(); show(cur + 1); };
+lb.addEventListener('click', e => { if (e.target === lb) closeLB(); });
 document.addEventListener('keydown', e => {
-  if(!lb.classList.contains('on')) return;
-  if(e.key==='Escape') closeLB(); if(e.key==='ArrowLeft') show(cur-1); if(e.key==='ArrowRight') show(cur+1);
+  if (!lb.classList.contains('on')) return;
+  if (e.key === 'Escape') closeLB(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1);
 });
 let tx = null;
-lb.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive:true});
-lb.addEventListener('touchend', e => { if(tx===null) return; const d = e.changedTouches[0].clientX - tx; if(Math.abs(d)>50) show(cur + (d<0?1:-1)); tx=null; });
+lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+lb.addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); tx = null; });
 
-// ---------- veil ----------
-document.getElementById('open').onclick = () => document.getElementById('veil').classList.add('gone');
-
-// ---------- falling petals & gold dust ----------
-const cv = document.getElementById('petals'), cx = cv.getContext('2d');
-let W, H, items = [];
-function size(){ const d = devicePixelRatio||1; W = innerWidth; H = innerHeight; cv.width = W*d; cv.height = H*d; cx.setTransform(d,0,0,d,0,0); }
+/* ---------- floating notes + marigold petals ---------- */
+const cv = document.getElementById('notesbg'), cx = cv.getContext('2d');
+let W = 0, H = 0;
+function size(){ const d = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
 size(); addEventListener('resize', size);
-const N = innerWidth < 700 ? 22 : 38;
-for(let i=0;i<N;i++) items.push(spawn(true));
+const GLY = ['♪','♫','♩','♬','𝄞'];
+const COLS = ['255,201,90','243,154,43','31,163,160','238,122,152','232,221,255'];
 function spawn(init){
-  const petal = Math.random() < .55;
-  return { x:Math.random()*W, y:init?Math.random()*H:-20, r: petal? 6+Math.random()*7 : 1+Math.random()*1.8,
-    vy: petal? .35+Math.random()*.6 : .15+Math.random()*.3, vx:(Math.random()-.5)*.4,
-    a:Math.random()*Math.PI*2, va:(Math.random()-.5)*.02, petal,
-    hue: petal ? (Math.random()<.5 ? '190,60,86' : '150,30,56') : '195,216,240', o:.35+Math.random()*.45 };
+  const note = Math.random() < .6;
+  return { x:Math.random() * W, y:init ? Math.random() * H : H + 30, s: note ? 14 + Math.random() * 16 : 5 + Math.random() * 5,
+    vy: -(.25 + Math.random() * .45), a:Math.random() * Math.PI * 2, va:(Math.random() - .5) * .015, note,
+    g: GLY[Math.floor(Math.random() * GLY.length)], c: COLS[Math.floor(Math.random() * COLS.length)], o:.25 + Math.random() * .4, ph:Math.random() * 6 };
 }
-function draw(){
-  cx.clearRect(0,0,W,H);
-  for(const p of items){
-    p.y += p.vy; p.x += p.vx + Math.sin(p.a)*.3; p.a += p.va;
-    if(p.y > H+20) Object.assign(p, spawn(false));
-    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.a);
-    cx.fillStyle = `rgba(${p.hue},${p.o})`;
-    if(p.petal){ cx.beginPath(); cx.ellipse(0,0,p.r,p.r*.55,0,0,Math.PI*2); cx.fill(); }
-    else { cx.shadowColor='rgba(195,216,240,.9)'; cx.shadowBlur=8; cx.beginPath(); cx.arc(0,0,p.r,0,Math.PI*2); cx.fill(); }
+const items = Array.from({length: innerWidth < 700 ? 22 : 36}, () => spawn(true));
+function draw(time){
+  cx.clearRect(0, 0, W, H);
+  for (const p of items){
+    p.y += p.vy; p.x += Math.sin(time / 1400 + p.ph) * .35; p.a += p.va;
+    if (p.y < -40) Object.assign(p, spawn(false));
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(Math.sin(p.a) * .4);
+    cx.fillStyle = `rgba(${p.c},${p.o})`;
+    if (p.note){ cx.font = `${p.s}px serif`; cx.fillText(p.g, 0, 0); }
+    else { cx.beginPath(); cx.ellipse(0, 0, p.s, p.s * .5, p.a, 0, Math.PI * 2); cx.fill(); }
     cx.restore();
   }
   requestAnimationFrame(draw);
 }
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches) draw();
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(draw);
+}
 </script>
 </body>
 </html>
