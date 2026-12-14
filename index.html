@@ -111,9 +111,6 @@ section{padding:5rem 1.25rem;position:relative}
 .hero h1{font-family:var(--script);font-weight:400;font-size:clamp(4.2rem,17vw,8.5rem);line-height:1.05;margin:.5rem 0 .1rem;
   background:linear-gradient(180deg,#fff6e6 10%,var(--marigold) 55%,var(--saffron) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 4px 24px rgba(243,154,43,.35))}
-.sargam{display:flex;justify-content:center;flex-wrap:wrap;gap:.2rem .7rem;font-family:var(--deva);font-size:clamp(1.4rem,5vw,1.9rem);color:var(--mist);margin:.6rem 0}
-.sargam span{display:inline-block;animation:sing 4.8s ease-in-out infinite;cursor:pointer}
-@keyframes sing{0%,100%{transform:none;color:var(--mist)}6%{transform:translateY(-10px);color:var(--marigold);text-shadow:0 0 14px rgba(255,201,90,.8)}14%{transform:none}}
 .tag{font-style:italic;font-size:clamp(1.15rem,3.6vw,1.45rem);color:var(--mist);max-width:460px;margin:0 auto;line-height:1.6}
 .tag em{color:var(--marigold)}
 .strings{display:flex;justify-content:center;gap:26px;height:90px;margin:1.6rem auto .4rem}
@@ -129,11 +126,10 @@ section{padding:5rem 1.25rem;position:relative}
   <div class="frame reveal">
     <div class="kicker">A raag composed of us</div>
     <h1>Swarali</h1>
-    <div class="sargam" id="sargam"></div>
     <div class="divider"><span>𝄞</span></div>
     <p class="tag">even your name holds a melody. <em>Swar</em> means a musical note, and to me you were the sweetest one</p>
     <div class="strings" id="strings"><i></i><i></i><i></i><i></i></div>
-    <div class="hint">pluck the tanpura · tap the sargam</div>
+    <div class="hint">pluck the tanpura</div>
   </div>
   <a href="#letter" class="scroll-cue">SCROLL · LIKE A SLOW ALAAP</a>
 </header>
@@ -395,16 +391,7 @@ openBtn.addEventListener('click', () => {
   burst(innerWidth / 2, innerHeight / 2, 18);
 });
 
-/* ---------- hero: sargam + tanpura strings ---------- */
-const sarg = document.getElementById('sargam');
-// shown as the full sargam; Ma and Ni (absent in Bhupali) play their nearest Bhupali swar
-const SARGAM = [['सा',0],['रे',1],['ग',2],['म',2],['प',3],['ध',4],['नि',4],['सां',5]];
-sarg.innerHTML = SARGAM.map((s, i) => `<span style="animation-delay:${i * .45}s" data-i="${s[1]}">${s[0]}</span>`).join('');
-sarg.addEventListener('pointerdown', e => {
-  const sp = e.target.closest('span'); if (!sp) return;
-  e.stopPropagation(); wake();
-  const r = sp.getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 6); swaraAt(r.left + r.width / 2, r.top, +sp.dataset.i);
-});
+/* ---------- hero: tanpura strings ---------- */
 const SF = [SA * 3/4, SA, SA, SA / 2];
 document.querySelectorAll('#strings i').forEach((s, i) => s.addEventListener('pointerdown', e => {
   e.stopPropagation(); if (!wake()) return;
