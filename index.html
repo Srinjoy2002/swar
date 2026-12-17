@@ -7,7 +7,7 @@
 <title>Swarali · a raag for you</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Tiro+Devanagari+Hindi:ital@0;1&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Tiro+Devanagari+Hindi:ital@0;1&family=Cinzel+Decorative:wght@400;700&family=Tiro+Devanagari+Marathi&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --night:#0f0a24;
@@ -71,6 +71,23 @@ body{font-family:var(--serif);color:var(--ivory);background:var(--night);overflo
 #sound.on .eq i{animation:eq 1s ease-in-out infinite}
 #sound.on .eq i:nth-child(2){animation-delay:.2s}#sound.on .eq i:nth-child(3){animation-delay:.45s}#sound.on .eq i:nth-child(4){animation-delay:.1s}
 @keyframes eq{0%,100%{height:4px}50%{height:18px}}
+#lang{position:fixed;top:16px;right:16px;z-index:85;font-family:'Tiro Devanagari Marathi',var(--serif);font-size:1.05rem;color:var(--night);
+  background:linear-gradient(135deg,var(--marigold),var(--saffron));border:none;border-radius:999px;padding:.55rem 1.2rem;cursor:pointer;
+  box-shadow:0 6px 24px rgba(243,154,43,.4),0 0 0 1px rgba(255,255,255,.35) inset;transition:transform .2s}
+#lang:active{transform:scale(.94)}
+html.mr body{font-family:'Tiro Devanagari Marathi',serif}
+html.mr *{font-style:normal!important}
+html.mr [data-i18n],html.mr #veil button{letter-spacing:normal}
+html.mr .kicker,html.mr .eyebrow,html.mr .scroll-cue,html.mr .sam,html.mr .chapter-head .num,html.mr #veil button{font-family:'Tiro Devanagari Marathi',serif;font-size:1rem}
+html.mr .hero h1,html.mr #veil h2,html.mr .heading h2,html.mr .chapter-head h3,html.mr .interlude .q,html.mr .closing .big,html.mr .salutation,html.mr .sign,html.mr #lb .cap{font-family:'Kalam',cursive;font-weight:700}
+html.mr .hero h1{font-size:clamp(3.4rem,14vw,6.5rem);line-height:1.25}
+html.mr .heading h2{font-size:clamp(2.2rem,8vw,3.8rem);line-height:1.35}
+html.mr .closing .big{font-size:clamp(2.4rem,9vw,4.6rem);line-height:1.3}
+html.mr .chapter-head h3{font-size:clamp(2.2rem,7vw,3.2rem)}
+html.mr .interlude .q{font-size:clamp(1.7rem,5.5vw,2.5rem)}
+html.mr .chapter-head .deva{display:none}
+html.mr .letter p{line-height:2}
+
 
 .divider{display:flex;align-items:center;justify-content:center;gap:1rem;color:var(--marigold);margin:1.3rem auto}
 .divider::before,.divider::after{content:"";height:1px;width:min(120px,22vw);background:linear-gradient(90deg,transparent,var(--marigold))}
@@ -93,12 +110,13 @@ section{padding:5rem 1.25rem;position:relative}
 
 <div id="veil">
   <div class="waves"><span></span><span></span><span></span><b>सा</b></div>
-  <h2>for Swarali</h2>
-  <p>a little raag, a few hundred memories, and one quiet heart</p>
-  <button id="open">BEGIN THE ALAAP</button>
-  <small>turn your sound on · tap anywhere to play a note</small>
+  <h2 data-i18n="v1">for Swarali</h2>
+  <p data-i18n="v2">a little raag, a few hundred memories, and one quiet heart</p>
+  <button id="open" data-i18n="v3">BEGIN THE ALAAP</button>
+  <small data-i18n="v4">turn your sound on · tap anywhere to play a note</small>
 </div>
 
+<button id="lang" aria-label="Switch language">मराठी</button>
 <button id="sound" aria-label="Toggle music"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="slabel">music off</span></button>
 
 <style>
@@ -124,14 +142,14 @@ section{padding:5rem 1.25rem;position:relative}
 </style>
 <header class="hero">
   <div class="frame reveal">
-    <div class="kicker">A raag composed of us</div>
-    <h1>Swarali</h1>
+    <div class="kicker" data-i18n="h1">A raag composed of us</div>
+    <h1 data-i18n="h2">Swarali</h1>
     <div class="divider"><span>𝄞</span></div>
-    <p class="tag">even your name holds a melody. <em>Swar</em> means a musical note, and to me you were the sweetest one</p>
+    <p class="tag" data-i18n="h3">even your name holds a melody. <em>Swar</em> means a musical note, and to me you were the sweetest one</p>
     <div class="strings" id="strings"><i></i><i></i><i></i><i></i></div>
-    <div class="hint">pluck the tanpura</div>
+    <div class="hint" data-i18n="h4">pluck the tanpura</div>
   </div>
-  <a href="#letter" class="scroll-cue">SCROLL · LIKE A SLOW ALAAP</a>
+  <a href="#letter" class="scroll-cue" data-i18n="h5">SCROLL · LIKE A SLOW ALAAP</a>
 </header>
 
 <style>
@@ -147,16 +165,16 @@ section{padding:5rem 1.25rem;position:relative}
 .sign{font-family:var(--script);font-size:2.2rem;color:#6b2fa0;text-align:right;margin-top:1.2rem}
 </style>
 <section id="letter">
-  <div class="heading reveal"><div class="eyebrow">Bandish</div><h2>A letter, before the music</h2><div class="meaning">a bandish is the composition a singer keeps returning to. This is mine.</div></div>
+  <div class="heading reveal"><div class="eyebrow" data-i18n="l1">Bandish</div><h2 data-i18n="l2">A letter, before the music</h2><div class="meaning" data-i18n="l3">a bandish is the composition a singer keeps returning to. This is mine.</div></div>
   <article class="letter reveal">
     <div class="seal">🎼</div>
-    <div class="salutation">Priye Swarali,</div>
-    <p>Every raag begins with the <em>tanpura</em>, that steady drone that never stops and never asks to be noticed. The alaap, the taans and the whole performance rest on it. I think that is the closest I can come to explaining how I feel about you.</p>
-    <p>I'll say it plainly, once, because you deserve to hear it in full: I loved you. Not a little, not in passing. I loved the way you laughed before the joke was even finished, the walks that ran longer than they needed to, and above all the way you sang, as if for those few minutes the whole world had gone quiet just to listen.</p>
-    <p>Life composed our song differently from how my heart had imagined it. You were already someone else's, and I understood. Some people come into your life to stay, and some come to teach you what it means to love without asking for anything back. You taught me that, and I am grateful.</p>
-    <div class="hline">प्रिये, हम राधा-कृष्ण तो नहीं,<br>बस दो लोग हैं जिन्होंने एक-दूसरे को चाहा,<br>पर जीवन से एक-दूसरे को माँग न सके।</div>
-    <p>So this is my last token of love. Every photograph here is a day I'm glad I lived. Look through them slowly, smile at the silly ones, and never stop singing. Somewhere, someone will always be listening.</p>
-    <div class="sign">— Srinjoy</div>
+    <div class="salutation" data-i18n="l4">Priye Swarali,</div>
+    <p data-i18n="l5">Every raag begins with the <em>tanpura</em>, that steady drone that never stops and never asks to be noticed. The alaap, the taans and the whole performance rest on it. I think that is the closest I can come to explaining how I feel about you.</p>
+    <p data-i18n="l6">I'll say it plainly, once, because you deserve to hear it in full: I loved you. Not a little, not in passing. I loved the way you laughed before the joke was even finished, the walks that ran longer than they needed to, and above all the way you sang, as if for those few minutes the whole world had gone quiet just to listen.</p>
+    <p data-i18n="l7">Life composed our song differently from how my heart had imagined it. You were already someone else's, and I understood. Some people come into your life to stay, and some come to teach you what it means to love without asking for anything back. You taught me that, and I am grateful.</p>
+    <div class="hline" data-i18n="l8">प्रिये, हम राधा-कृष्ण तो नहीं,<br>बस दो लोग हैं जिन्होंने एक-दूसरे को चाहा,<br>पर जीवन से एक-दूसरे को माँग न सके।</div>
+    <p data-i18n="l9">So this is my last token of love. Every photograph here is a day I'm glad I lived. Look through them slowly, smile at the silly ones, and never stop singing. Somewhere, someone will always be listening.</p>
+    <div class="sign" data-i18n="l10">— Srinjoy</div>
   </article>
 </section>
 
@@ -191,7 +209,7 @@ section{padding:5rem 1.25rem;position:relative}
 </style>
 <section id="gallery">
   <div class="wrap">
-    <div class="heading reveal"><div class="eyebrow">Our raag, in seven movements</div><h2>Us, in pictures</h2><div class="meaning">every photo a note; together, a song I'll keep humming</div></div>
+    <div class="heading reveal"><div class="eyebrow" data-i18n="g1">Our raag, in seven movements</div><h2 data-i18n="g2">Us, in pictures</h2><div class="meaning" data-i18n="g3">every photo a note; together, a song I'll keep humming</div></div>
     <nav class="chapters-nav reveal" id="nav"></nav>
     <div id="chapters"></div>
   </div>
@@ -208,13 +226,13 @@ section{padding:5rem 1.25rem;position:relative}
 footer{text-align:center;padding:2rem 1rem 5rem;font-style:italic;color:rgba(232,221,255,.5);font-size:.95rem}
 </style>
 <section class="closing">
-  <div class="big reveal">The song goes on</div>
+  <div class="big reveal" data-i18n="c1">The song goes on</div>
   <div class="divider"><span>𝄞</span></div>
-  <p class="reveal">A raag never really ends. The tanpura keeps humming long after the singer has stopped. That's how this will be: quiet, steady, asking for nothing. Wherever life takes you, may it be gentle, and may you never stop singing.</p>
+  <p class="reveal" data-i18n="c2">A raag never really ends. The tanpura keeps humming long after the singer has stopped. That's how this will be: quiet, steady, asking for nothing. Wherever life takes you, may it be gentle, and may you never stop singing.</p>
   <div class="reveal"><span class="heartbeat">🎶</span></div>
-  <div class="sam reveal">SAM · WHERE EVERY CYCLE RETURNS · ALWAYS</div>
+  <div class="sam reveal" data-i18n="c3">SAM · WHERE EVERY CYCLE RETURNS · ALWAYS</div>
 </section>
-<footer>composed with all my heart, for Swarali</footer>
+<footer data-i18n="c4">composed with all my heart, for Swarali</footer>
 
 <style>
 #lb{position:fixed;inset:0;z-index:90;background:rgba(10,6,26,.95);display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
@@ -336,12 +354,12 @@ function startMusic(){
   if (nextDrone < t) nextDrone = t + .1;
   if (nextMel < t) nextMel = t + 4.5;        // let the tanpura settle before the alaap begins
   clearInterval(timer); timer = setInterval(schedule, 250); schedule();
-  playing = true; sBtn.classList.add('on'); sLab.textContent = 'music on';
+  playing = true; sBtn.classList.add('on'); sLab.textContent = T('on');
 }
 function stopMusic(){
   if (!ctx) return;
   clearInterval(timer); playing = false;
-  sBtn.classList.remove('on'); sLab.textContent = 'music off';
+  sBtn.classList.remove('on'); sLab.textContent = T('off');
   const t = ctx.currentTime;
   master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0, t + .8);
   nextDrone = 0; nextMel = 0;
@@ -405,19 +423,66 @@ document.querySelectorAll('#strings i').forEach((s, i) => s.addEventListener('po
 const BASE = 'https://lh3.googleusercontent.com/pw/';
 const photos = window.PHOTOS.map(s => { const [id, w, h] = s.split(' '); return {id, w:+w, h:+h}; });
 const CHAPTERS = [
-  {name:'Alaap', deva:'आलाप', line:'The slow, wordless opening of a raag, feeling its way into the notes. Our first days were exactly that.'},
-  {name:'Jod', deva:'जोड़', line:'Where a quiet pulse enters. Somewhere in these, we started keeping the same rhythm.'},
-  {name:'Sargam', deva:'सरगम', line:'Sa, re, ga, ma: every colour, every silly pose, every note of you.'},
-  {name:'Meend', deva:'मींड', line:'The gentle glide from one note into the next. Soft days that slid into one another.'},
-  {name:'Taan', deva:'तान', line:'Fast, bright runs of notes: the laughter, the journeys, the days that flew.'},
-  {name:'Jhala', deva:'झाला', line:'The shimmering climax, when every string rings at once. Our happiest frames.'},
-  {name:'Sam', deva:'सम', line:'The first beat of the cycle, where every rhythm returns home. I will always come back to these.'}
+  {name:'Alaap', deva:'आलाप', line:'The slow, wordless opening of a raag, feeling its way into the notes. Our first days were exactly that.',
+   mr:'रागाची संथ, शब्दहीन सुरुवात, जी हळूहळू स्वरांमध्ये शिरत जाते. आपले सुरुवातीचे दिवस अगदी तसेच होते.'},
+  {name:'Jod', deva:'जोड़', mname:'जोड', line:'Where a quiet pulse enters. Somewhere in these, we started keeping the same rhythm.',
+   mr:'जिथे हळूच एक लय प्रवेश करते. यांपैकीच कुठेतरी आपण एकाच तालात चालू लागलो.'},
+  {name:'Sargam', deva:'सरगम', line:'Sa, re, ga, ma: every colour, every silly pose, every note of you.',
+   mr:'सा, रे, ग, म: प्रत्येक रंग, प्रत्येक वेडीवाकडी पोझ, तुझा प्रत्येक सूर.'},
+  {name:'Meend', deva:'मींड', line:'The gentle glide from one note into the next. Soft days that slid into one another.',
+   mr:'एका स्वरातून दुसऱ्या स्वरात अलगद घसरत जाणं. एकमेकांत हळुवार मिसळून गेलेले ते मऊ दिवस.'},
+  {name:'Taan', deva:'तान', line:'Fast, bright runs of notes: the laughter, the journeys, the days that flew.',
+   mr:'स्वरांच्या वेगवान, तेजस्वी लडी: ते हसणं, ते प्रवास, भुर्रकन उडून गेलेले ते दिवस.'},
+  {name:'Jhala', deva:'झाला', line:'The shimmering climax, when every string rings at once. Our happiest frames.',
+   mr:'झगमगता कळस, जेव्हा सगळ्या तारा एकाच वेळी झंकारतात. आपले सर्वांत आनंदी क्षण.'},
+  {name:'Sam', deva:'सम', line:'The first beat of the cycle, where every rhythm returns home. I will always come back to these.',
+   mr:'तालचक्राची पहिली मात्रा, जिथे प्रत्येक लय घरी परतते. मी या आठवणींकडे नेहमीच परत येईन.'}
 ];
 const INTERLUDES = [
-  {q:'In every picture, it was always you', t:'like the swar a whole raag circles around'},
-  {q:'When you sang, the room went quiet', t:'and my heart went quieter still'},
-  {q:'My heart chose you', t:'the way a raag chooses its Sa'}
+  {q:'In every picture, it was always you', t:'like the swar a whole raag circles around',
+   mq:'प्रत्येक फोटोत, नेहमी तूच होतीस', mt:'ज्या स्वराभोवती अख्खा राग फिरत राहतो, अगदी तशीच'},
+  {q:'When you sang, the room went quiet', t:'and my heart went quieter still',
+   mq:'तू गायचीस, तेव्हा सारं काही शांत व्हायचं', mt:'आणि माझं मन त्याहूनही शांत'},
+  {q:'My heart chose you', t:'the way a raag chooses its Sa',
+   mq:'माझ्या मनाने तुलाच निवडलं', mt:'जसा एखादा राग आपला ‘सा’ निवडतो'}
 ];
+const ROMAN = ['I','II','III','IV','V','VI','VII'], MRNUM = ['१','२','३','४','५','६','७'];
+
+/* ---------- language: English / मराठी ---------- */
+const MR = {
+  v1:'स्वरालीसाठी',
+  v2:'एक छोटासा राग, शेकडो आठवणी आणि एक शांत हृदय',
+  v3:'आलाप सुरू कर',
+  v4:'आवाज सुरू कर · सूर वाजवण्यासाठी कुठेही स्पर्श कर',
+  h1:'आपल्या दोघांचा राग',
+  h2:'स्वराली',
+  h3:'तुझ्या नावातच एक सूर दडलेला आहे. <em>स्वर</em> म्हणजे संगीतातला सूर, आणि माझ्यासाठी तू सर्वांत गोड सूर होतीस.',
+  h4:'तानपुरा छेड',
+  h5:'हळूच खाली सरकव · संथ आलापासारखं',
+  l1:'बंदिश',
+  l2:'संगीताआधी एक पत्र',
+  l3:'बंदिश म्हणजे अशी रचना, जिच्याकडे गायक पुन्हा पुन्हा परततो. ही माझी बंदिश.',
+  l4:'प्रिये स्वराली,',
+  l5:'प्रत्येक रागाची सुरुवात <em>तानपुऱ्याने</em> होते. तो स्थिर, अखंड नाद कधीच थांबत नाही आणि आपल्याकडे लक्ष द्या, असं कधी मागतही नाही. आलाप, ताना आणि संपूर्ण मैफल त्याच्याच आधारावर उभी असते. तुझ्याबद्दल मला काय वाटतं, हे सांगायचं झालं, तर याहून जवळचं उदाहरण मला सापडत नाही.',
+  l6:'एकदाच, अगदी सरळ सांगतो, कारण हे पूर्णपणे ऐकण्याचा तुझा हक्क आहे: माझं तुझ्यावर प्रेम होतं. थोडंसं नाही, सहज म्हणून नाही. विनोद पूर्ण होण्याआधीच तू हसायचीस, ते मला आवडायचं; गरजेपेक्षा जास्त वेळ चाललेल्या आपल्या फेऱ्या आवडायच्या; आणि सगळ्यांत जास्त तुझं गाणं आवडायचं. तू गायचीस तेव्हा त्या काही मिनिटांसाठी जणू सारं जग फक्त ऐकण्यासाठी शांत व्हायचं.',
+  l7:'माझ्या मनाने जसं ठरवलं होतं, त्यापेक्षा आयुष्याने आपलं गाणं वेगळ्याच चालीत बांधलं. तू आधीच दुसऱ्या कुणाची होतीस, आणि मी ते समजून घेतलं. काही माणसं आयुष्यात कायमची राहायला येतात, तर काही बदल्यात काहीही न मागता प्रेम करणं म्हणजे काय, हे शिकवायला येतात. तू मला ते शिकवलंस, आणि त्यासाठी मी तुझा ऋणी आहे.',
+  l8:'प्रिये, आपण राधा-कृष्ण तर नाही,<br>फक्त दोन जीव, ज्यांनी एकमेकांवर प्रेम केलं,<br>पण आयुष्याकडे एकमेकांना मागू शकले नाहीत.',
+  l9:'म्हणून ही माझ्या प्रेमाची शेवटची निशाणी. इथला प्रत्येक फोटो म्हणजे असा एक दिवस, जो जगल्याचा मला आनंद आहे. हे फोटो हळूहळू बघ, वेड्यावाकड्या फोटोंवर खुशाल हस, आणि गाणं कधीही थांबवू नकोस. कुठेतरी, कुणीतरी नेहमीच ऐकत असेल.',
+  l10:'— सृंजय',
+  g1:'आपला राग, सात टप्प्यांत',
+  g2:'फोटोंमधले आपण',
+  g3:'प्रत्येक फोटो एक स्वर; सगळे मिळून एक गाणं, जे मी कायम गुणगुणत राहीन',
+  c1:'गाणं सुरूच राहतं',
+  c2:'राग खऱ्या अर्थाने कधीच संपत नाही. गायक थांबल्यानंतरही तानपुरा बराच वेळ गुंजत राहतो. माझं प्रेमही तसंच राहील: शांत, स्थिर, काहीही न मागणारं. आयुष्य तुला जिथे नेईल, तिथे ते तुझ्याशी प्रेमाने वागो, आणि तुझं गाणं कधीही थांबू नये.',
+  c3:'सम · जिथे प्रत्येक आवर्तन परत येतं · कायम',
+  c4:'मनापासून रचलेलं, स्वरालीसाठी',
+  on:'संगीत सुरू', off:'संगीत बंद'
+};
+const EN = {on:'music on', off:'music off'};
+let lang = 'en';
+try { if (localStorage.getItem('swar-lang') === 'mr') lang = 'mr'; } catch (e) {}
+const T = k => (lang === 'mr' ? MR : EN)[k];
+
 const NOTE_EMO = ['🎵','🎶','🎼','🪷'];
 const per = Math.ceil(photos.length / CHAPTERS.length);
 const nav = document.getElementById('nav'), holder = document.getElementById('chapters');
@@ -426,23 +491,48 @@ CHAPTERS.forEach((c, ci) => {
   const slice = photos.slice(ci * per, (ci + 1) * per);
   if (!slice.length) return;
   const id = 'ch' + (ci + 1);
-  nav.insertAdjacentHTML('beforeend', `<a href="#${id}">${c.name} · <span style="font-family:var(--deva)">${c.deva}</span></a>`);
+  EN['nav' + ci] = `${c.name} · <span style="font-family:var(--deva)">${c.deva}</span>`; MR['nav' + ci] = c.mname || c.deva;
+  EN['num' + ci] = 'MOVEMENT ' + ROMAN[ci]; MR['num' + ci] = 'टप्पा ' + MRNUM[ci];
+  EN['cn' + ci] = c.name; MR['cn' + ci] = c.mname || c.deva;
+  EN['cl' + ci] = c.line; MR['cl' + ci] = c.mr;
+  nav.insertAdjacentHTML('beforeend', `<a href="#${id}" data-i18n="nav${ci}"></a>`);
   const sec = document.createElement('div'); sec.className = 'chapter'; sec.id = id;
-  sec.innerHTML = `<div class="chapter-head reveal"><div class="num">MOVEMENT ${['I','II','III','IV','V','VI','VII'][ci]}</div>
-    <h3>${c.name}</h3><div class="deva">${c.deva}</div><p>${c.line}</p></div><div class="grid"></div>`;
+  sec.innerHTML = `<div class="chapter-head reveal"><div class="num" data-i18n="num${ci}"></div>
+    <h3 data-i18n="cn${ci}"></h3><div class="deva">${c.deva}</div><p data-i18n="cl${ci}"></p></div><div class="grid"></div>`;
   const grid = sec.querySelector('.grid');
   slice.forEach(p => {
-    const idx = flat.length; flat.push({...p, chapter:c.name});
+    const idx = flat.length; flat.push({...p, ci});
     const fig = document.createElement('figure'); fig.className = 'ph'; fig.style.aspectRatio = `${p.w} / ${p.h}`;
     fig.innerHTML = `<img loading="lazy" referrerpolicy="no-referrer" alt="Swarali, ${c.name}" src="${BASE}${p.id}=w700"><span class="note">${NOTE_EMO[idx % 4]}</span>`;
     fig.addEventListener('click', () => openLB(idx));
     grid.appendChild(fig);
   });
   holder.appendChild(sec);
-  if (ci % 2 === 1 && INTERLUDES[(ci - 1) / 2]){
-    const it = INTERLUDES[(ci - 1) / 2];
-    holder.insertAdjacentHTML('beforeend', `<div class="interlude reveal"><div class="staff">♪ ♫ ♪</div><div class="q">${it.q}</div><div class="t">${it.t}</div></div>`);
+  const ii = (ci - 1) / 2;
+  if (ci % 2 === 1 && INTERLUDES[ii]){
+    const it = INTERLUDES[ii];
+    EN['iq' + ii] = it.q; MR['iq' + ii] = it.mq; EN['it' + ii] = it.t; MR['it' + ii] = it.mt;
+    holder.insertAdjacentHTML('beforeend', `<div class="interlude reveal"><div class="staff">♪ ♫ ♪</div><div class="q" data-i18n="iq${ii}"></div><div class="t" data-i18n="it${ii}"></div></div>`);
   }
+});
+
+const langBtn = document.getElementById('lang');
+document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (!(k in EN)) EN[k] = el.innerHTML; });
+function applyLang(){
+  document.documentElement.classList.toggle('mr', lang === 'mr');
+  document.documentElement.lang = lang === 'mr' ? 'mr' : 'en';
+  document.title = lang === 'mr' ? 'स्वराली · तुझ्यासाठी एक राग' : 'Swarali · a raag for you';
+  document.querySelectorAll('[data-i18n]').forEach(el => { const v = T(el.dataset.i18n); if (v != null) el.innerHTML = v; });
+  sLab.textContent = T(playing ? 'on' : 'off');
+  langBtn.textContent = lang === 'mr' ? 'English' : 'मराठी';
+  if (lb.classList.contains('on')) cap.textContent = T('cn' + flat[cur].ci);
+}
+langBtn.addEventListener('pointerdown', e => e.stopPropagation());
+langBtn.addEventListener('click', () => {
+  lang = lang === 'mr' ? 'en' : 'mr';
+  try { localStorage.setItem('swar-lang', lang); } catch (e) {}
+  applyLang();
+  const r = langBtn.getBoundingClientRect(); burst(r.left + r.width / 2, r.bottom, 10);
 });
 
 /* ---------- reveal ---------- */
@@ -459,7 +549,7 @@ function show(i){
   const hi = new Image(); hi.referrerPolicy = 'no-referrer';
   hi.onload = () => { if (flat[cur] === p) lbImg.src = hi.src; };
   hi.src = `${BASE}${p.id}=w2000`;
-  cap.textContent = p.chapter;
+  cap.textContent = T('cn' + p.ci);
   if (ctx && playing) santoor(SA * SW[cur % SW.length].r, .07);
 }
 function openLB(i){ show(i); lb.classList.add('on'); document.body.style.overflow = 'hidden'; }
@@ -504,6 +594,7 @@ function draw(time){
   requestAnimationFrame(draw);
 }
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(draw);
+applyLang();
 }
 </script>
 </body>
