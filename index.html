@@ -56,7 +56,7 @@ body{font-family:var(--serif);color:var(--ivory);background:var(--night);overflo
 @keyframes wave{0%{transform:scale(.35);opacity:1}100%{transform:scale(1.25);opacity:0}}
 .waves b{font-family:var(--deva);font-weight:400;font-size:4.5rem;color:var(--marigold);text-shadow:0 0 30px rgba(243,154,43,.6)}
 #veil h2{font-family:var(--script);font-weight:400;font-size:clamp(2.6rem,10vw,4rem);color:var(--ivory)}
-#veil p{font-style:italic;font-size:1.2rem;color:var(--mist);opacity:.85;max-width:340px}
+#veil p{font-style:italic;font-size:1.2rem;color:var(--mist);opacity:.9;max-width:420px;line-height:1.55}
 #veil button{margin-top:.4rem;font-family:var(--deco);letter-spacing:.16em;font-size:.85rem;color:var(--night);
   background:linear-gradient(135deg,var(--marigold),var(--saffron));border:none;padding:1rem 2.2rem;border-radius:999px;cursor:pointer;
   box-shadow:0 10px 40px rgba(243,154,43,.35);animation:breathe 3s ease-in-out infinite}
@@ -110,8 +110,9 @@ section{padding:5rem 1.25rem;position:relative}
 
 <div id="veil">
   <div class="waves"><span></span><span></span><span></span><b>सा</b></div>
-  <h2 data-i18n="v1">for Swarali</h2>
-  <p data-i18n="v2">a little raag, a few hundred memories, and one quiet heart</p>
+  <p class="vl" data-i18n="v2">Some people become a part of your story without ever knowing how beautifully they changed it.</p>
+  <p class="vl" data-i18n="v2b">This is a little collection of moments, melodies and memories that I will always be grateful for.</p>
+  <h2 data-i18n="v1">For you, Swarali.</h2>
   <button id="open" data-i18n="v3">BEGIN THE ALAAP</button>
   <small data-i18n="v4">turn your sound on · tap anywhere to play a note</small>
 </div>
@@ -169,13 +170,72 @@ section{padding:5rem 1.25rem;position:relative}
   <article class="letter reveal">
     <div class="seal">🎼</div>
     <div class="salutation" data-i18n="l4">Priye Swarali,</div>
-    <p data-i18n="l5">Every raag begins with the <em>tanpura</em>, that steady drone that never stops and never asks to be noticed. The alaap, the taans and the whole performance rest on it. I think that is the closest I can come to explaining how I feel about you.</p>
-    <p data-i18n="l6">I'll say it plainly, once, because you deserve to hear it in full: I loved you. Not a little, not in passing. I loved the way you laughed before the joke was even finished, the walks that ran longer than they needed to, and above all the way you sang, as if for those few minutes the whole world had gone quiet just to listen.</p>
-    <p data-i18n="l7">Life composed our song differently from how my heart had imagined it. You were already someone else's, and I understood. Some people come into your life to stay, and some come to teach you what it means to love without asking for anything back. You taught me that, and I am grateful.</p>
-    <div class="hline" data-i18n="l8">प्रिये, हम राधा-कृष्ण तो नहीं,<br>बस दो लोग हैं जिन्होंने एक-दूसरे को चाहा,<br>पर जीवन से एक-दूसरे को माँग न सके।</div>
-    <p data-i18n="l9">So this is my last token of love. Every photograph here is a day I'm glad I lived. Look through them slowly, smile at the silly ones, and never stop singing. Somewhere, someone will always be listening.</p>
+    <p data-i18n="lp1">I have often wondered how to put everything I feel into words. Somehow, every time I try, words seem a little too small.</p>
+    <p data-i18n="lp2">You came into my life, and somewhere along the way, ordinary days became memories I would want to revisit a thousand times. The conversations, the laughter, the little things you probably don't even remember: I do. And I hope you know how much happiness they brought me.</p>
+    <p data-i18n="lp3">I loved you. I want you to know that, without making it sound like a confession or a farewell. I loved the person you are: your kindness, your little quirks, your intelligence, the way you see the world, and that beautiful voice of yours.</p>
+    <p data-i18n="lp4">Perhaps the hardest part of loving someone is accepting that not every beautiful story gets the ending we once imagined. Some things are simply beyond what two people can decide. And that's okay.</p>
+    <p data-i18n="lp5">I don't regret a single moment of knowing you. If life gave me the chance to live those days again, knowing how things would eventually turn out, I think I would still choose to live them.</p>
+    <div class="hline" data-i18n="l8">प्रिये, आपण राधा-कृष्ण नव्हतो.<br>आपण फक्त दोन माणसं होतो, ज्यांच्या वाटा काही काळासाठी एक झाल्या.<br>पुढचा प्रवास एकत्र नसला, तरी त्या वाटेवरचे क्षण<br>माझ्यासाठी नेहमीच सुंदर राहतील.</div>
+    <p data-i18n="lp6">I made this little space because I didn't want these memories to remain scattered across photographs and conversations. I wanted to give them a home.</p>
+    <p data-i18n="lp7">So take your time here. Look at the photographs. Laugh at the silly ones. Remember the beautiful ones.</p>
+    <p data-i18n="lp8">And when you leave this page, I hope you carry nothing heavy with you. Just the knowledge that you were genuinely, deeply and beautifully loved.</p>
+    <p data-i18n="lp9">Thank you for being a part of my life.</p>
     <div class="sign" data-i18n="l10">— Srinjoy</div>
   </article>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;max-width:1000px;margin:0 auto}
+.card{position:relative;padding:1.6rem 1.4rem 1.4rem;border-radius:18px;background:linear-gradient(160deg,rgba(58,37,128,.55),rgba(20,13,51,.6));
+  border:1px solid rgba(255,201,90,.28);box-shadow:0 14px 34px rgba(0,0,0,.35);transition:transform .35s ease,box-shadow .35s ease,border-color .35s}
+.card:hover{transform:translateY(-6px) rotate(-.6deg);border-color:rgba(255,201,90,.7);box-shadow:0 20px 44px rgba(0,0,0,.45),0 0 30px rgba(243,154,43,.15)}
+.card.wig{animation:wig .6s ease}
+@keyframes wig{20%{transform:rotate(-3deg) scale(1.03)}45%{transform:rotate(3deg) scale(1.03)}70%{transform:rotate(-1.5deg)}100%{transform:none}}
+.card .e{font-size:2.4rem;display:inline-block;animation:bob 3.2s ease-in-out infinite}
+.card:nth-child(2n) .e{animation-delay:-1.4s}
+.card h4{font-family:var(--script);font-weight:400;font-size:2rem;color:var(--marigold);margin:.4rem 0 .3rem;line-height:1.2}
+.card p{font-size:1.15rem;line-height:1.6;color:var(--mist)}
+.lt-prose{max-width:680px;margin:2.6rem auto 0;text-align:center}
+.lt-prose p{font-size:clamp(1.12rem,3.2vw,1.3rem);line-height:1.85;color:var(--mist);margin-bottom:1.2rem}
+.noticed{max-width:720px;margin:2.4rem auto 0;padding:clamp(1.6rem,5vw,2.6rem);border-left:3px solid var(--saffron);background:rgba(243,154,43,.07);border-radius:0 16px 16px 0}
+.noticed p{font-size:clamp(1.12rem,3.2vw,1.3rem);line-height:1.85;color:var(--ivory)}
+.pull{max-width:760px;margin:3rem auto 0;text-align:center;font-family:var(--script);font-size:clamp(2rem,6vw,2.9rem);line-height:1.35;color:var(--marigold)}
+html.mr .card h4,html.mr .pull,html.mr .voice .quote{font-family:'Kalam',cursive;font-weight:700}
+html.mr .card h4{font-size:1.6rem}
+html.mr .pull{font-size:clamp(1.5rem,5vw,2.2rem)}
+.voice{max-width:760px;margin:0 auto;text-align:center}
+.wave{display:flex;align-items:center;justify-content:center;gap:4px;height:90px;margin:0 auto 2rem}
+.wave i{width:4px;border-radius:3px;background:linear-gradient(var(--marigold),var(--lotus));height:12px;animation:vbar 1.6s ease-in-out infinite}
+body.playing .wave i{animation-duration:.9s}
+@keyframes vbar{0%,100%{height:10px;opacity:.6}50%{height:var(--h);opacity:1}}
+.voice p{font-size:clamp(1.12rem,3.2vw,1.3rem);line-height:1.85;color:var(--mist);margin-bottom:1.2rem}
+.voice .quote{font-family:var(--script);font-size:clamp(2rem,6vw,2.8rem);color:var(--marigold);line-height:1.35;margin:2rem 0}
+html.mr .voice .quote{font-size:clamp(1.5rem,5vw,2.2rem)}
+</style>
+<section id="little">
+  <div class="heading reveal"><div class="eyebrow" data-i18n="lt1">The little things</div><h2 data-i18n="lt2">The little things I know about you</h2><div class="meaning" data-i18n="lt3">There are so many things about you that I wish I could put into words. Here are a few.</div></div>
+  <div class="cards">
+    <div class="card reveal"><span class="e">🤲</span><h4 data-i18n="k1t">Your anxious hands</h4><p data-i18n="k1">They'd tremble a little whenever you were stressed. I'd notice, even when you tried not to show it.</p></div>
+    <div class="card reveal"><span class="e">😋</span><h4 data-i18n="k2t">Your food face</h4><p data-i18n="k2">The pure happiness on your face whenever you ate something you loved. Watching you enjoy it was a joy of its own.</p></div>
+    <div class="card reveal"><span class="e">🫧</span><h4 data-i18n="k3t">Those little burps</h4><p data-i18n="k3">Whenever your stomach was upset. Towards the end, I could almost predict them.</p></div>
+    <div class="card reveal"><span class="e">💃</span><h4 data-i18n="k4t">The too-full dance</h4><p data-i18n="k4">That adorable little dance whenever you'd eaten too much. I loved it more than you know.</p></div>
+    <div class="card reveal"><span class="e">🤍</span><h4 data-i18n="k5t">The hard days</h4><p data-i18n="k5">On the days your cramps were bad, you'd curl up close, looking for a little warmth. I never thought of it as effort. It was simply you.</p></div>
+    <div class="card reveal"><span class="e">🎤</span><h4 data-i18n="k6t">Your singing</h4><p data-i18n="k6">Oh, your singing. That one needs a section of its own.</p></div>
+  </div>
+  <div class="lt-prose reveal"><p data-i18n="lt4">Perhaps these sound like very ordinary things. But they were never ordinary to me. I learnt them without trying; they simply became a part of knowing you.</p></div>
+  <div class="noticed reveal"><p data-i18n="lt5">I hope you know that I noticed. Not just the beautiful photographs or the dressed-up days, but your anxious hands, your uncontrollable happiness over good food, your spontaneous dances, and all those tiny things you probably never thought anyone would remember. I noticed you on the ordinary days, too. And perhaps that is my favourite way of remembering you.</p></div>
+  <div class="pull reveal" data-i18n="lt6">I think I fell in love with you a little more every time I discovered another little thing about you that the rest of the world might never notice.</div>
+</section>
+
+<section id="voice">
+  <div class="heading reveal"><div class="eyebrow" data-i18n="vo1">A voice of your own</div><h2 data-i18n="vo2">The voice I'll always remember</h2></div>
+  <div class="voice">
+    <div class="wave reveal" id="wave"></div>
+    <p class="reveal" data-i18n="vo3">I could write a hundred things about you, but I don't think any of them would quite capture what happens when you sing.</p>
+    <p class="reveal" data-i18n="vo4">There is something divine about your voice. Not just how it sounds, but the way you become so completely yourself when you sing. It makes me want to stop whatever I'm doing and just listen.</p>
+    <div class="quote reveal" data-i18n="vo5">Some voices are heard, some are remembered. Yours somehow manages to be a little of both.</div>
+    <p class="reveal" data-i18n="vo6">I hope you never stop singing. Not for anyone, not to impress anyone. Just because it makes you happy. The world deserves to hear that voice.</p>
+  </div>
 </section>
 
 <style>
@@ -209,7 +269,7 @@ section{padding:5rem 1.25rem;position:relative}
 </style>
 <section id="gallery">
   <div class="wrap">
-    <div class="heading reveal"><div class="eyebrow" data-i18n="g1">Our raag, in seven movements</div><h2 data-i18n="g2">Us, in pictures</h2><div class="meaning" data-i18n="g3">every photo a note; together, a song I'll keep humming</div></div>
+    <div class="heading reveal"><div class="eyebrow" data-i18n="g1">Our little world, in seven movements</div><h2 data-i18n="g2">Us, in pictures</h2><div class="meaning" data-i18n="g3">every photo a note; together, a song I'll keep humming</div></div>
     <nav class="chapters-nav reveal" id="nav"></nav>
     <div id="chapters"></div>
   </div>
@@ -225,12 +285,35 @@ section{padding:5rem 1.25rem;position:relative}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
 footer{text-align:center;padding:2rem 1rem 5rem;font-style:italic;color:rgba(232,221,255,.5);font-size:.95rem}
 </style>
+<style>
+.hopes{max-width:720px;margin:0 auto;text-align:center}
+.hopes p{font-size:clamp(1.15rem,3.4vw,1.35rem);line-height:1.85;color:var(--mist);margin-bottom:1.3rem}
+.hopes p::before{content:"🪷";display:block;font-size:1.3rem;margin-bottom:.3rem;opacity:.85}
+.central{max-width:760px;margin:3.5rem auto 0;text-align:center;font-family:var(--script);font-size:clamp(2.1rem,6.5vw,3.2rem);line-height:1.35;
+  background:linear-gradient(180deg,#fff6e6,var(--marigold));-webkit-background-clip:text;background-clip:text;color:transparent}
+html.mr .central{font-family:'Kalam',cursive;font-weight:700;font-size:clamp(1.6rem,5.5vw,2.4rem)}
+.closing .thanks{font-family:var(--script);font-size:clamp(2.2rem,7vw,3.2rem);color:var(--marigold);margin-top:2.2rem;line-height:1.3}
+.closing .last{font-style:italic;color:var(--lotus);margin-top:.8rem;font-size:1.2rem}
+html.mr .closing .thanks{font-family:'Kalam',cursive;font-weight:700;font-size:clamp(1.7rem,6vw,2.4rem)}
+</style>
+<section id="hopes">
+  <div class="heading reveal"><div class="eyebrow" data-i18n="ho1">For you, always</div><h2 data-i18n="ho0">Things I hope never change</h2></div>
+  <div class="hopes">
+    <p class="reveal" data-i18n="ho2">I hope you never lose any of the little things that make you so wonderfully you.</p>
+    <p class="reveal" data-i18n="ho3">I hope life always gives you people around whom you can feel this comfortable, this safe, and this completely yourself.</p>
+    <p class="reveal" data-i18n="ho4">And I hope life brings you everything that makes your heart happy.</p>
+  </div>
+  <div class="central reveal" data-i18n="ho5">You were never meant to be a song I could keep forever. But I am grateful that, for a little while, I got to be a part of your melody.</div>
+</section>
+
 <section class="closing">
   <div class="big reveal" data-i18n="c1">The song goes on</div>
   <div class="divider"><span>𝄞</span></div>
-  <p class="reveal" data-i18n="c2">A raag never really ends. The tanpura keeps humming long after the singer has stopped. That's how this will be: quiet, steady, asking for nothing. Wherever life takes you, may it be gentle, and may you never stop singing.</p>
+  <p class="reveal" data-i18n="c2">Somewhere, the tanpura keeps humming, even after the singer has left. Perhaps that's how certain memories stay with us: not loudly, not asking to be revisited, but quietly becoming a part of who we are.</p>
+  <p class="reveal" data-i18n="c2b">And if you ever stumble upon these photographs someday, I hope they make you smile.</p>
+  <div class="thanks reveal" data-i18n="c3">Thank you for the music, Swarali.</div>
   <div class="reveal"><span class="heartbeat">🎶</span></div>
-  <div class="sam reveal" data-i18n="c3">SAM · WHERE EVERY CYCLE RETURNS · ALWAYS</div>
+  <div class="last reveal" data-i18n="c3b">Some songs are beautiful even when they end.</div>
 </section>
 <footer data-i18n="c4">composed with all my heart, for Swarali</footer>
 
@@ -354,11 +437,11 @@ function startMusic(){
   if (nextDrone < t) nextDrone = t + .1;
   if (nextMel < t) nextMel = t + 4.5;        // let the tanpura settle before the alaap begins
   clearInterval(timer); timer = setInterval(schedule, 250); schedule();
-  playing = true; sBtn.classList.add('on'); sLab.textContent = T('on');
+  playing = true; document.body.classList.add('playing'); sBtn.classList.add('on'); sLab.textContent = T('on');
 }
 function stopMusic(){
   if (!ctx) return;
-  clearInterval(timer); playing = false;
+  clearInterval(timer); playing = false; document.body.classList.remove('playing');
   sBtn.classList.remove('on'); sLab.textContent = T('off');
   const t = ctx.currentTime;
   master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0, t + .8);
@@ -423,35 +506,43 @@ document.querySelectorAll('#strings i').forEach((s, i) => s.addEventListener('po
 const BASE = 'https://lh3.googleusercontent.com/pw/';
 const photos = window.PHOTOS.map(s => { const [id, w, h] = s.split(' '); return {id, w:+w, h:+h}; });
 const CHAPTERS = [
-  {name:'Alaap', deva:'आलाप', line:'The slow, wordless opening of a raag, feeling its way into the notes. Our first days were exactly that.',
-   mr:'रागाची संथ, शब्दहीन सुरुवात, जी हळूहळू स्वरांमध्ये शिरत जाते. आपले सुरुवातीचे दिवस अगदी तसेच होते.'},
-  {name:'Jod', deva:'जोड़', mname:'जोड', line:'Where a quiet pulse enters. Somewhere in these, we started keeping the same rhythm.',
-   mr:'जिथे हळूच एक लय प्रवेश करते. यांपैकीच कुठेतरी आपण एकाच तालात चालू लागलो.'},
-  {name:'Sargam', deva:'सरगम', line:'Sa, re, ga, ma: every colour, every silly pose, every note of you.',
-   mr:'सा, रे, ग, म: प्रत्येक रंग, प्रत्येक वेडीवाकडी पोझ, तुझा प्रत्येक सूर.'},
-  {name:'Meend', deva:'मींड', line:'The gentle glide from one note into the next. Soft days that slid into one another.',
-   mr:'एका स्वरातून दुसऱ्या स्वरात अलगद घसरत जाणं. एकमेकांत हळुवार मिसळून गेलेले ते मऊ दिवस.'},
-  {name:'Taan', deva:'तान', line:'Fast, bright runs of notes: the laughter, the journeys, the days that flew.',
-   mr:'स्वरांच्या वेगवान, तेजस्वी लडी: ते हसणं, ते प्रवास, भुर्रकन उडून गेलेले ते दिवस.'},
-  {name:'Jhala', deva:'झाला', line:'The shimmering climax, when every string rings at once. Our happiest frames.',
-   mr:'झगमगता कळस, जेव्हा सगळ्या तारा एकाच वेळी झंकारतात. आपले सर्वांत आनंदी क्षण.'},
-  {name:'Sam', deva:'सम', line:'The first beat of the cycle, where every rhythm returns home. I will always come back to these.',
-   mr:'तालचक्राची पहिली मात्रा, जिथे प्रत्येक लय घरी परतते. मी या आठवणींकडे नेहमीच परत येईन.'}
+  {name:'The Beginning', mname:'सुरुवात', music:'Alaap', mmusic:'आलाप',
+   line:'Every song starts somewhere. Ours started here, long before I knew how much it would come to mean.',
+   mr:'प्रत्येक गाण्याची सुरुवात कुठेतरी होते. आपल्या गाण्याची सुरुवात इथे झाली, ते पुढे किती महत्त्वाचं ठरणार आहे, हे कळण्याच्या कितीतरी आधी.'},
+  {name:'Little Things', mname:'छोट्या छोट्या गोष्टी', music:'Jod', mmusic:'जोड',
+   line:'Funny how the smallest moments sometimes become the ones we remember the most.',
+   mr:'गंमत आहे ना, कधी कधी सगळ्यांत छोटे क्षणच सगळ्यांत जास्त लक्षात राहतात.'},
+  {name:'Your Kind of Beautiful', mname:'तुझं वेगळं सौंदर्य', music:'Sargam', mmusic:'सरगम',
+   line:'My favourite photographs are the ones where you weren\'t trying to look beautiful.',
+   mr:'माझे सगळ्यांत आवडते फोटो तेच आहेत, ज्यांत तू सुंदर दिसण्याचा प्रयत्नही करत नव्हतीस.'},
+  {name:'Somewhere Between Laughter', mname:'हसण्यांच्या मधोमध', music:'Meend', mmusic:'मींड',
+   line:'I don\'t remember what we were laughing about. I only remember how happy we were.',
+   mr:'आपण कशावर हसत होतो, ते आठवत नाही. फक्त आपण किती आनंदात होतो, एवढंच आठवतं.'},
+  {name:'Days I Would Relive', mname:'पुन्हा जगावेसे दिवस', music:'Taan', mmusic:'तान',
+   line:'If I could revisit a few days of my life, I know exactly where I would go.',
+   mr:'आयुष्यातले काही दिवस पुन्हा जगता आले, तर मी नेमका कुठे जाईन, हे मला पक्कं माहीत आहे.'},
+  {name:'What Remains', mname:'जे उरलं आहे', music:'Jhala', mmusic:'झाला',
+   line:'Not everything beautiful is meant to last. Some things are simply meant to be remembered.',
+   mr:'प्रत्येक सुंदर गोष्ट टिकण्यासाठी नसते. काही गोष्टी फक्त आठवणीत जपण्यासाठी असतात.'},
+  {name:'Until the Last Note', mname:'शेवटच्या सुरापर्यंत', music:'Sam', mmusic:'सम',
+   line:'The last few notes of a song are the ones you hold on to a little longer.',
+   mr:'गाण्याचे शेवटचे काही सूर आपण नेहमीच थोडा जास्त वेळ धरून ठेवतो.'}
 ];
 const INTERLUDES = [
-  {q:'In every picture, it was always you', t:'like the swar a whole raag circles around',
-   mq:'प्रत्येक फोटोत, नेहमी तूच होतीस', mt:'ज्या स्वराभोवती अख्खा राग फिरत राहतो, अगदी तशीच'},
-  {q:'When you sang, the room went quiet', t:'and my heart went quieter still',
-   mq:'तू गायचीस, तेव्हा सारं काही शांत व्हायचं', mt:'आणि माझं मन त्याहूनही शांत'},
-  {q:'My heart chose you', t:'the way a raag chooses its Sa',
-   mq:'माझ्या मनाने तुलाच निवडलं', mt:'जसा एखादा राग आपला ‘सा’ निवडतो'}
+  {q:'You probably forgot this day. I didn\'t.', mq:'हा दिवस कदाचित तू विसरली असशील. मी नाही विसरलो.'},
+  {q:'There are things about you that I could never explain to anyone else.', mq:'तुझ्याबद्दलच्या काही गोष्टी मी कधीच कुणाला समजावून सांगू शकणार नाही.'},
+  {q:'Your laughter made even the most ordinary moments special.', mq:'तुझ्या हसण्याने अगदी साधे क्षणही खास व्हायचे.'},
+  {q:'Nothing extraordinary happened that day. Perhaps that\'s why I remember it.', mq:'त्या दिवशी काहीच विशेष घडलं नाही. कदाचित म्हणूनच तो लक्षात आहे.'},
+  {q:'You never had to be anything other than yourself around me.', mq:'माझ्यासोबत असताना तुला कधीच ‘तू’ सोडून दुसरं कुणी व्हावं लागलं नाही.'},
+  {q:'One of those afternoons I wish had lasted a little longer.', mq:'अशा दुपारींपैकी एक, जी थोडी अजून लांबली असती तर किती छान झालं असतं.'}
 ];
 const ROMAN = ['I','II','III','IV','V','VI','VII'], MRNUM = ['१','२','३','४','५','६','७'];
 
 /* ---------- language: English / मराठी ---------- */
 const MR = {
-  v1:'स्वरालीसाठी',
-  v2:'एक छोटासा राग, शेकडो आठवणी आणि एक शांत हृदय',
+  v1:'तुझ्यासाठी, स्वराली.',
+  v2:'काही माणसं आपल्या कहाणीचा भाग होतात, आणि त्यांनी ती किती सुंदरपणे बदलली, हे त्यांना कधी कळतही नाही.',
+  v2b:'हा काही क्षणांचा, सुरांचा आणि आठवणींचा एक छोटासा संग्रह आहे, ज्यांच्यासाठी मी कायम कृतज्ञ राहीन.',
   v3:'आलाप सुरू कर',
   v4:'आवाज सुरू कर · सूर वाजवण्यासाठी कुठेही स्पर्श कर',
   h1:'आपल्या दोघांचा राग',
@@ -463,18 +554,55 @@ const MR = {
   l2:'संगीताआधी एक पत्र',
   l3:'बंदिश म्हणजे अशी रचना, जिच्याकडे गायक पुन्हा पुन्हा परततो. ही माझी बंदिश.',
   l4:'प्रिये स्वराली,',
-  l5:'प्रत्येक रागाची सुरुवात <em>तानपुऱ्याने</em> होते. तो स्थिर, अखंड नाद कधीच थांबत नाही आणि आपल्याकडे लक्ष द्या, असं कधी मागतही नाही. आलाप, ताना आणि संपूर्ण मैफल त्याच्याच आधारावर उभी असते. तुझ्याबद्दल मला काय वाटतं, हे सांगायचं झालं, तर याहून जवळचं उदाहरण मला सापडत नाही.',
-  l6:'एकदाच, अगदी सरळ सांगतो, कारण हे पूर्णपणे ऐकण्याचा तुझा हक्क आहे: माझं तुझ्यावर प्रेम होतं. थोडंसं नाही, सहज म्हणून नाही. विनोद पूर्ण होण्याआधीच तू हसायचीस, ते मला आवडायचं; गरजेपेक्षा जास्त वेळ चाललेल्या आपल्या फेऱ्या आवडायच्या; आणि सगळ्यांत जास्त तुझं गाणं आवडायचं. तू गायचीस तेव्हा त्या काही मिनिटांसाठी जणू सारं जग फक्त ऐकण्यासाठी शांत व्हायचं.',
-  l7:'माझ्या मनाने जसं ठरवलं होतं, त्यापेक्षा आयुष्याने आपलं गाणं वेगळ्याच चालीत बांधलं. तू आधीच दुसऱ्या कुणाची होतीस, आणि मी ते समजून घेतलं. काही माणसं आयुष्यात कायमची राहायला येतात, तर काही बदल्यात काहीही न मागता प्रेम करणं म्हणजे काय, हे शिकवायला येतात. तू मला ते शिकवलंस, आणि त्यासाठी मी तुझा ऋणी आहे.',
-  l8:'प्रिये, आपण राधा-कृष्ण तर नाही,<br>फक्त दोन जीव, ज्यांनी एकमेकांवर प्रेम केलं,<br>पण आयुष्याकडे एकमेकांना मागू शकले नाहीत.',
-  l9:'म्हणून ही माझ्या प्रेमाची शेवटची निशाणी. इथला प्रत्येक फोटो म्हणजे असा एक दिवस, जो जगल्याचा मला आनंद आहे. हे फोटो हळूहळू बघ, वेड्यावाकड्या फोटोंवर खुशाल हस, आणि गाणं कधीही थांबवू नकोस. कुठेतरी, कुणीतरी नेहमीच ऐकत असेल.',
+  lp1:'मला जे वाटतं, ते सगळं शब्दांत कसं मांडावं, याचा मी अनेकदा विचार केला. पण प्रत्येक वेळी शब्द थोडे अपुरेच पडतात.',
+  lp2:'तू माझ्या आयुष्यात आलीस, आणि वाटेत कुठेतरी साधे-सुधे दिवस अशा आठवणी बनले, ज्या मला हजार वेळा पुन्हा जगाव्याशा वाटतील. त्या गप्पा, ते हसणं, आणि त्या छोट्या छोट्या गोष्टी, ज्या कदाचित तुझ्या लक्षातही नसतील, त्या माझ्या लक्षात आहेत. त्यांनी मला किती आनंद दिला, हे तुला कळावं, एवढीच इच्छा.',
+  lp3:'माझं तुझ्यावर प्रेम होतं. हे तुला कळावं, पण कबुलीजबाब किंवा निरोप म्हणून नाही. तू जशी आहेस, तशीच मला आवडलीस: तुझा प्रेमळपणा, तुझ्या छोट्या छोट्या सवयी, तुझी हुशारी, जगाकडे बघण्याची तुझी नजर आणि तुझा तो सुंदर आवाज.',
+  lp4:'कुणावर प्रेम करण्यातली सगळ्यांत कठीण गोष्ट कदाचित हीच असते: प्रत्येक सुंदर कहाणीचा शेवट आपण कल्पिल्यासारखा होत नाही, हे मान्य करणं. काही गोष्टी दोन माणसांच्या हातात नसतात. आणि ते ठीक आहे.',
+  lp5:'तुला ओळखण्यातल्या एकाही क्षणाचा मला पश्चात्ताप नाही. शेवटी काय होणार आहे, हे माहीत असूनही ते दिवस पुन्हा जगण्याची संधी मिळाली, तरी मी कदाचित पुन्हा तेच दिवस निवडेन.',
+  l8:'प्रिये, आपण राधा-कृष्ण नव्हतो.<br>आपण फक्त दोन माणसं होतो, ज्यांच्या वाटा काही काळासाठी एक झाल्या.<br>पुढचा प्रवास एकत्र नसला, तरी त्या वाटेवरचे क्षण<br>माझ्यासाठी नेहमीच सुंदर राहतील.',
+  lp6:'या आठवणी फोटोंमध्ये आणि गप्पांमध्ये विखुरलेल्या राहू नयेत, म्हणून मी ही छोटीशी जागा तयार केली. मला त्यांना एक घर द्यायचं होतं.',
+  lp7:'म्हणून इथे निवांत वेळ घे. फोटो बघ. वेड्यावाकड्या फोटोंवर हस. सुंदर क्षण आठव.',
+  lp8:'आणि हे पान बंद करताना तुझ्या मनावर कोणतंही ओझं नसावं. फक्त एवढी जाणीव असावी, की कुणीतरी तुझ्यावर खरंच, मनापासून आणि सुंदरपणे प्रेम केलं होतं.',
+  lp9:'माझ्या आयुष्याचा भाग झाल्याबद्दल मनापासून धन्यवाद.',
   l10:'— सृंजय',
-  g1:'आपला राग, सात टप्प्यांत',
+  lt1:'छोट्या छोट्या गोष्टी',
+  lt2:'तुझ्याबद्दलच्या छोट्या छोट्या गोष्टी',
+  lt3:'तुझ्याबद्दल अशा कितीतरी गोष्टी आहेत, ज्या शब्दांत मांडता आल्या असत्या, तर किती छान झालं असतं. त्यांपैकी या काही.',
+  k1t:'तुझे अस्वस्थ हात',
+  k1:'ताण आला की ते थोडे थरथरायचे. तू ते लपवण्याचा प्रयत्न केलास, तरी माझ्या ते लक्षात यायचं.',
+  k2t:'खातानाचा तुझा चेहरा',
+  k2:'आवडीचं काही खाताना तुझ्या चेहऱ्यावर जो निखळ आनंद असायचा, तो बघणं हा माझ्यासाठी एक वेगळाच आनंद होता.',
+  k3t:'ते छोटे ढेकर',
+  k3:'पोट बिघडलं की हमखास यायचे. नंतर नंतर तर मला ते आधीच ओळखता यायचे.',
+  k4t:'पोट भरल्यावरचा नाच',
+  k4:'जास्त खाल्लं की तू करायचीस तो गोड छोटासा नाच. तो मला किती आवडायचा, हे तुला माहीतही नसेल.',
+  k5t:'त्रासाचे दिवस',
+  k5:'पाळीच्या कळा जास्त असायच्या त्या दिवशी तू थोड्याशा उबेसाठी अंग आखडून माझ्याजवळ बसायचीस. मला ते कधीच कष्ट वाटले नाहीत. कारण ती तू होतीस.',
+  k6t:'तुझं गाणं',
+  k6:'आणि तुझं गाणं... त्यासाठी तर स्वतंत्र भागच हवा.',
+  lt4:'कदाचित या अगदी साध्या गोष्टी वाटतील. पण माझ्यासाठी त्या कधीच साध्या नव्हत्या. मी त्या शिकायचा प्रयत्न केला नाही; तुला ओळखता ओळखता त्या आपोआप माझ्या झाल्या.',
+  lt5:'माझं लक्ष होतं, हे तुला कळावं. फक्त सुंदर फोटोंकडे किंवा नटून-थटून आलेल्या दिवसांकडेच नाही, तर तुझ्या अस्वस्थ हातांकडे, चांगल्या जेवणावरच्या तुझ्या अनावर आनंदाकडे, तुझ्या उत्स्फूर्त नाचाकडे आणि अशा सगळ्या छोट्या गोष्टींकडे, ज्या कुणाच्या लक्षात राहतील, असं तुला कधी वाटलंही नसेल. साध्या दिवसांतली तूसुद्धा माझ्या लक्षात आहेस. आणि कदाचित तुला आठवण्याची हीच माझी सगळ्यांत आवडती पद्धत आहे.',
+  lt6:'उरलेल्या जगाच्या कदाचित कधीच लक्षात येणार नाही, अशी तुझी आणखी एखादी छोटी गोष्ट मला उमगायची, आणि प्रत्येक वेळी मी तुझ्या प्रेमात थोडा अधिक पडायचो.',
+  vo1:'तुझा स्वतःचा सूर',
+  vo2:'कायम लक्षात राहील असा आवाज',
+  vo3:'मी तुझ्याबद्दल शंभर गोष्टी लिहू शकेन, पण तू गातेस तेव्हा जे घडतं, ते त्यांपैकी कोणत्याच गोष्टीत नेमकं उतरणार नाही.',
+  vo4:'तुझ्या आवाजात काहीतरी दैवी आहे. तो कसा ऐकू येतो, एवढंच नाही, तर गाताना तू जशी पूर्णपणे तू होतेस, त्यात. तो ऐकला की हातातलं सगळं सोडून फक्त ऐकत राहावंसं वाटतं.',
+  vo5:'काही आवाज ऐकले जातात, काही लक्षात राहतात. तुझा आवाज, कसा कोण जाणे, दोन्ही असतो.',
+  vo6:'तू गाणं कधीच थांबवू नकोस. कुणासाठी नाही, कुणाला प्रभावित करण्यासाठी नाही. फक्त त्यातून तुला आनंद मिळतो, म्हणून. जगाने तो आवाज ऐकायलाच हवा.',
+  g1:'आपलं छोटंसं जग, सात टप्प्यांत',
   g2:'फोटोंमधले आपण',
   g3:'प्रत्येक फोटो एक स्वर; सगळे मिळून एक गाणं, जे मी कायम गुणगुणत राहीन',
+  ho1:'तुझ्यासाठी, नेहमी',
+  ho0:'कधीही बदलू नयेत अशा गोष्टी',
+  ho2:'तुला इतकी सुंदरपणे ‘तू’ बनवणारी एकही छोटी गोष्ट तू कधीच हरवू नयेस.',
+  ho3:'ज्यांच्या सोबत तुला इतकं निवांत, इतकं सुरक्षित आणि इतकं पूर्णपणे स्वतःसारखं वाटेल, अशी माणसं आयुष्य तुला नेहमी देवो.',
+  ho4:'आणि तुझ्या मनाला आनंद देणारं सगळं काही आयुष्य तुला देवो.',
+  ho5:'तू कायम जपून ठेवता येईल असं गाणं कधीच नव्हतीस. पण काही काळासाठी का होईना, तुझ्या सुरांचा भाग होता आलं, यासाठी मी कृतज्ञ आहे.',
   c1:'गाणं सुरूच राहतं',
-  c2:'राग खऱ्या अर्थाने कधीच संपत नाही. गायक थांबल्यानंतरही तानपुरा बराच वेळ गुंजत राहतो. माझं प्रेमही तसंच राहील: शांत, स्थिर, काहीही न मागणारं. आयुष्य तुला जिथे नेईल, तिथे ते तुझ्याशी प्रेमाने वागो, आणि तुझं गाणं कधीही थांबू नये.',
-  c3:'सम · जिथे प्रत्येक आवर्तन परत येतं · कायम',
+  c2:'गायिका निघून गेल्यानंतरही कुठेतरी तानपुरा गुंजत राहतो. काही आठवणी कदाचित अशाच आपल्यासोबत राहतात: मोठ्याने नाही, पुन्हा भेट मागत नाही, तर शांतपणे आपल्या असण्याचाच भाग होऊन. मराठीत याला सुंदर शब्द आहे: हुरहूर.',
+  c2b:'आणि कधीतरी हे फोटो पुन्हा समोर आले, तर ते तुझ्या चेहऱ्यावर हसू आणोत.',
+  c3:'या संगीतासाठी धन्यवाद, स्वराली.',
+  c3b:'काही गाणी संपली, तरी सुंदरच असतात.',
   c4:'मनापासून रचलेलं, स्वरालीसाठी',
   on:'संगीत सुरू', off:'संगीत बंद'
 };
@@ -491,14 +619,14 @@ CHAPTERS.forEach((c, ci) => {
   const slice = photos.slice(ci * per, (ci + 1) * per);
   if (!slice.length) return;
   const id = 'ch' + (ci + 1);
-  EN['nav' + ci] = `${c.name} · <span style="font-family:var(--deva)">${c.deva}</span>`; MR['nav' + ci] = c.mname || c.deva;
-  EN['num' + ci] = 'MOVEMENT ' + ROMAN[ci]; MR['num' + ci] = 'टप्पा ' + MRNUM[ci];
-  EN['cn' + ci] = c.name; MR['cn' + ci] = c.mname || c.deva;
+  EN['nav' + ci] = c.name; MR['nav' + ci] = c.mname;
+  EN['num' + ci] = 'MOVEMENT ' + ROMAN[ci] + ' · ' + c.music.toUpperCase(); MR['num' + ci] = 'टप्पा ' + MRNUM[ci] + ' · ' + c.mmusic;
+  EN['cn' + ci] = c.name; MR['cn' + ci] = c.mname;
   EN['cl' + ci] = c.line; MR['cl' + ci] = c.mr;
   nav.insertAdjacentHTML('beforeend', `<a href="#${id}" data-i18n="nav${ci}"></a>`);
   const sec = document.createElement('div'); sec.className = 'chapter'; sec.id = id;
   sec.innerHTML = `<div class="chapter-head reveal"><div class="num" data-i18n="num${ci}"></div>
-    <h3 data-i18n="cn${ci}"></h3><div class="deva">${c.deva}</div><p data-i18n="cl${ci}"></p></div><div class="grid"></div>`;
+    <h3 data-i18n="cn${ci}"></h3><p data-i18n="cl${ci}"></p></div><div class="grid"></div>`;
   const grid = sec.querySelector('.grid');
   slice.forEach(p => {
     const idx = flat.length; flat.push({...p, ci});
@@ -508,11 +636,10 @@ CHAPTERS.forEach((c, ci) => {
     grid.appendChild(fig);
   });
   holder.appendChild(sec);
-  const ii = (ci - 1) / 2;
-  if (ci % 2 === 1 && INTERLUDES[ii]){
-    const it = INTERLUDES[ii];
-    EN['iq' + ii] = it.q; MR['iq' + ii] = it.mq; EN['it' + ii] = it.t; MR['it' + ii] = it.mt;
-    holder.insertAdjacentHTML('beforeend', `<div class="interlude reveal"><div class="staff">♪ ♫ ♪</div><div class="q" data-i18n="iq${ii}"></div><div class="t" data-i18n="it${ii}"></div></div>`);
+  const it = INTERLUDES[ci];
+  if (it){
+    EN['iq' + ci] = it.q; MR['iq' + ci] = it.mq;
+    holder.insertAdjacentHTML('beforeend', `<div class="interlude reveal"><div class="staff">♪ ♫ ♪</div><div class="q" data-i18n="iq${ci}"></div></div>`);
   }
 });
 
@@ -534,6 +661,17 @@ langBtn.addEventListener('click', () => {
   applyLang();
   const r = langBtn.getBoundingClientRect(); burst(r.left + r.width / 2, r.bottom, 10);
 });
+
+
+/* ---------- voice waveform + little-things cards ---------- */
+const wave = document.getElementById('wave');
+wave.innerHTML = Array.from({length: innerWidth < 600 ? 28 : 44}, (_, i) => {
+  const h = 18 + Math.round(Math.abs(Math.sin(i * .55)) * 55 + Math.random() * 15);
+  return `<i style="--h:${h}px;animation-delay:${-(i * .09).toFixed(2)}s"></i>`;
+}).join('');
+document.querySelectorAll('.card').forEach(c => c.addEventListener('pointerdown', () => {
+  c.classList.remove('wig'); void c.offsetWidth; c.classList.add('wig');
+}));
 
 /* ---------- reveal ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
